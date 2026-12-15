@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261215v5" />
+  <link rel="stylesheet" href="./styles.css?v=20261215v6" />
 </head>
 <body data-chapter="intro">
 
@@ -470,8 +470,9 @@
         {"label":"法務省 令和7年版犯罪白書（年齢層別人口比）","url":"https://hakusyo1.moj.go.jp/jp/72/nfm/n72_2_4_8_1_0.html"},
         {"label":"警察庁 令和7年組織犯罪の情勢","url":"https://www.npa.go.jp/publications/statistics/kikakubunseki/index.html"},
         {"label":"入管庁 在留外国人数（R6末）","url":"https://www.moj.go.jp/isa/publications/press/13_00052.html"},
-        {"label":"同（R7末）","url":"https://www.moj.go.jp/isa/publications/press/13_00062.html"},
-        {"label":"nippon.com（体感治安と統計）","url":"https://www.nippon.com/ja/articles/-/10032"}
+        {"label":"nippon.com（体感治安・闇バイト）","url":"https://www.nippon.com/ja/articles/-/10032"},
+        {"label":"東洋経済（超高齢社会）","url":"https://toyokeizai.net/articles/-/906290"},
+        {"label":"nippon.com（闇バイト犯罪）","url":"https://www.nippon.com/ja/articles/-/6924"}
       ]'>
       <div class="slide-inner">
         <div class="slide-header reveal d1" style="flex-direction:row;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
@@ -522,8 +523,36 @@
                 </div>
               </div>
 
-              <div style="margin-top:14px;font-size:0.75rem;color:var(--ink-muted);line-height:1.45;">
+              <div style="margin-top:12px;font-size:0.75rem;color:var(--ink-muted);line-height:1.45;">
                 ※ すべて2024年（令和6年）の同年度比較（法務省「令和7年版犯罪白書」は2024年値まで公表）。参考：日本の65〜69歳は123.7人、70歳以上は110.7人。
+              </div>
+
+              <!-- Visible ONLY in STEP 1 so there is zero awkward white void -->
+              <div class="crime-trap-explain" id="crimeStep1Explain">
+                <div class="crime-trap-explain-head">
+                  <strong>⚠ なぜ「日本全体（172.8）」と比べると錯覚が起きるのか？</strong>
+                  <span class="tag-pill tag-pill--crimson">年齢構成の大きなズレ</span>
+                </div>
+
+                <div class="crime-demo-grid">
+                  <div class="crime-demo-card">
+                    <span class="demo-kicker">日本総人口の年齢構成</span>
+                    <div class="demo-big">65歳以上が約3割（29.3%）</div>
+                    <div class="bar-track" style="height:8px;"><div class="bar-fill bar-fill--slate" style="width:29.3%;"></div></div>
+                    <p>検挙率が極めて低い高齢層（65〜69歳 <strong>123.7人</strong>・70歳以上 <strong>110.7人</strong>）が、日本全体の平均を押し下げている。</p>
+                  </div>
+
+                  <div class="crime-demo-card crime-demo-card--navy">
+                    <span class="demo-kicker">在日留学生の年齢構成</span>
+                    <div class="demo-big">大半が18〜29歳の若年層</div>
+                    <div class="bar-track" style="height:8px;"><div class="bar-fill bar-fill--navy" style="width:88%;"></div></div>
+                    <p>どの国でも10〜20代は統計上リスクが高めに出る世代。高齢者の多い全体平均との単純比較は<strong>統計の錯覚</strong>を生む。</p>
+                  </div>
+                </div>
+
+                <div class="crime-demo-cta">
+                  ▶ 「2 同世代で比較」へ進むと、同じ20代・10代同士の厳密比較で結果が完全に逆転します。
+                </div>
               </div>
             </div>
 
@@ -576,15 +605,31 @@
           </div>
 
           <div class="card card--tint-navy" id="crimeInsightCard" style="justify-content:space-between;gap:clamp(8px,1.1vh,14px);">
-            <figure class="press-figure press-figure--insight">
-              <div class="press-figure-media">
+            <div class="crime-photo-stack" id="crimePhotoStack">
+              <figure class="crime-photo-layer is-active" data-photo-phase="1">
                 <img src="./assets/news-police.jpg" alt="東京駅丸の内駅前を巡回する警視庁警察官" />
                 <div class="press-figure-scrim"></div>
                 <figcaption class="press-caption">
                   <a href="https://www.nippon.com/ja/articles/-/10032" target="_blank" rel="noopener noreferrer">「体感治安の悪化」と公式統計のギャップ</a>
                 </figcaption>
-              </div>
-            </figure>
+              </figure>
+
+              <figure class="crime-photo-layer" data-photo-phase="2">
+                <img src="./assets/news-aging.jpg" alt="横断歩道を渡る高齢者と現役世代――超高齢社会・日本の街角" />
+                <div class="press-figure-scrim"></div>
+                <figcaption class="press-caption">
+                  <a href="https://toyokeizai.net/articles/-/906290" target="_blank" rel="noopener noreferrer">65歳以上が約3割を占める超高齢社会・日本</a>
+                </figcaption>
+              </figure>
+
+              <figure class="crime-photo-layer" data-photo-phase="3">
+                <img src="./assets/news-yamibaito.jpg" alt="SNS経由で若者を勧誘する闇バイト・違法報酬の罠" />
+                <div class="press-figure-scrim"></div>
+                <figcaption class="press-caption">
+                  <a href="https://www.nippon.com/ja/articles/-/6924" target="_blank" rel="noopener noreferrer">10年で検挙数は大幅減、課題はSNS闇バイト対策</a>
+                </figcaption>
+              </figure>
+            </div>
 
             <div style="display:flex;flex-direction:column;gap:10px;">
               <div class="crime-stamp crime-stamp--trap" id="crimeStamp">⚠ 表面比較の錯覚</div>
@@ -1251,6 +1296,6 @@
     <div class="hud-sources-slot" id="hudSources" aria-label="このスライドの出典リンク"></div>
   </footer>
 
-  <script src="./app.js?v=20261215v5"></script>
+  <script src="./app.js?v=20261215v6"></script>
 </body>
 </html>

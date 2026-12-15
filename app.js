@@ -34,6 +34,8 @@
   const crimeInsightBody = document.getElementById("crimeInsightBody");
   const crimeNextPhaseBtn = document.getElementById("crimeNextPhaseBtn");
   const crimeRows = Array.from(document.querySelectorAll(".crime-row"));
+  const crimeStep1Explain = document.getElementById("crimeStep1Explain");
+  const crimePhotoLayers = Array.from(document.querySelectorAll("[data-photo-phase]"));
 
   let currentIdx = 0;
   let crimePhase = 1;
@@ -210,6 +212,15 @@
       const p = Number(tab.dataset.crimePhase);
       tab.classList.toggle("is-active", p === crimePhase);
     });
+
+    crimePhotoLayers.forEach((layer) => {
+      const p = Number(layer.dataset.photoPhase);
+      layer.classList.toggle("is-active", p === crimePhase);
+    });
+
+    if (crimeStep1Explain) {
+      crimeStep1Explain.style.display = crimePhase === 1 ? "flex" : "none";
+    }
 
     if (crimePhase === 1 || crimePhase === 2) {
       if (crimeBarsPanel) crimeBarsPanel.style.display = "block";

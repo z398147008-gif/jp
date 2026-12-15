@@ -1330,6 +1330,126 @@ body[data-chapter="action"] .ambient-orb--2 {
   box-shadow: 0 0 0 2px rgba(200, 40, 40, 0.2);
 }
 
+/* Slide 06 Step 1 — Age-Structure Trap Visual Block (fills Step 1 space intentionally!) */
+.crime-trap-explain {
+  margin-top: clamp(12px, 1.8vh, 22px);
+  padding-top: clamp(12px, 1.6vh, 18px);
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.3vh, 15px);
+}
+
+.crime-trap-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.crime-trap-explain-head strong {
+  font-size: clamp(0.84rem, 1.02vw, 1.04rem);
+  color: var(--accent-crimson);
+  font-weight: 800;
+}
+
+.crime-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+  min-width: 0;
+}
+
+.crime-demo-card {
+  padding: clamp(11px, 1.3vw, 17px);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.crime-demo-card--navy {
+  background: var(--bg-tint-navy);
+  border-color: rgba(27, 59, 111, 0.16);
+}
+
+.crime-demo-card .demo-kicker {
+  font-size: clamp(0.68rem, 0.8vw, 0.8rem);
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.crime-demo-card .demo-big {
+  font-family: var(--font-num);
+  font-size: clamp(1.06rem, 1.4vw, 1.45rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.crime-demo-card--navy .demo-big {
+  color: var(--accent-navy);
+}
+
+.crime-demo-card p {
+  margin: 0;
+  font-size: clamp(0.73rem, 0.86vw, 0.88rem);
+  line-height: 1.46;
+  color: var(--ink-secondary);
+}
+
+.crime-demo-cta {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(200, 40, 40, 0.08);
+  border: 1px solid rgba(200, 40, 40, 0.2);
+  font-size: clamp(0.76rem, 0.9vw, 0.92rem);
+  font-weight: 700;
+  color: var(--accent-crimson);
+  line-height: 1.4;
+}
+
+/* Preloaded 3-phase smooth cross-fade photo stack on Slide 06 */
+.crime-photo-stack {
+  position: relative;
+  height: clamp(165px, 23vh, 245px);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+
+.crime-photo-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-smooth);
+}
+
+.crime-photo-layer.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.crime-photo-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 .crime-stamp {
   display: inline-flex;
   align-items: center;
