@@ -1,6 +1,6 @@
 /* ==========================================================================
    数字の裏にある、40万人のリアル — Interactive Stage Engine
-   Optimized for 60" Iris Android Touch Board, Keyboard, Clicker & Desktop
+   Tap Left Half = Previous Slide | Tap Right Half = Next Slide
    ========================================================================== */
 
 (() => {
@@ -9,22 +9,14 @@
   const slides = Array.from(document.querySelectorAll(".slide"));
   const totalSlides = slides.length;
 
+  const deckEl = document.getElementById("deck");
   const progressBar = document.getElementById("progressBar");
   const hudChapter = document.getElementById("hudChapter");
-  const hudSpeaker = document.getElementById("hudSpeaker");
   const hudSources = document.getElementById("hudSources");
-  const slideCounter = document.getElementById("slideCounter");
-  const stepDots = document.getElementById("stepDots");
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
   const fullscreenBtn = document.getElementById("fullscreenBtn");
   const startDeckBtn = document.getElementById("startDeckBtn");
-  const nextFromCoverBtn = document.getElementById("nextFromCoverBtn");
-  const timerBtn = document.getElementById("timerBtn");
-  const overviewBtn = document.getElementById("overviewBtn");
-  const overviewModal = document.getElementById("overviewModal");
-  const closeOverviewBtn = document.getElementById("closeOverviewBtn");
-  const overviewGrid = document.getElementById("overviewGrid");
+  const tapFeedbackLeft = document.getElementById("tapFeedbackLeft");
+  const tapFeedbackRight = document.getElementById("tapFeedbackRight");
 
   // Slide 06 interactive crime reversal controls
   const crimeTabs = Array.from(document.querySelectorAll("[data-crime-phase]"));
@@ -41,9 +33,20 @@
 
   let currentIdx = 0;
   let crimePhase = 1;
+  let feedbackTimer = null;
 
-  // Format integer with commas
   const fmtInt = (n) => Math.round(n).toLocaleString("ja-JP");
+
+  function flashEdge(side) {
+    const el = side === "left" ? tapFeedbackLeft : tapFeedbackRight;
+    if (!el) return;
+    tapFeedbackLeft.classList.remove("is-flash");
+    tapFeedbackRight.classList.remove("is-flash");
+    void el.offsetWidth;
+    el.classList.add("is-flash");
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => el.classList.remove("is-flash"), 280);
+  }
 
   /* ------------------------------------------------------------------------
      Count-up KPI animation
@@ -53,12 +56,11 @@
     els.forEach((el) => {
       const target = Number(el.dataset.count);
       if (!Number.isFinite(target)) return;
-      const duration = 950;
+      const duration = 900;
       const start = performance.now();
       el.textContent = "0";
       const tick = (now) => {
         const t = Math.min(1, (now - start) / duration);
-        // easeOutExpo
         const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
         el.textContent = fmtInt(target * eased);
         if (t < 1) requestAnimationFrame(tick);
@@ -68,7 +70,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Animated Bars (reset on exit, fill smoothly on enter)
+     Animated Bars
      ------------------------------------------------------------------------ */
   function resetBars(slideEl) {
     slideEl.querySelectorAll("[data-bar-width]").forEach((bar) => {
@@ -83,7 +85,7 @@
       bar.style.width = "0%";
       setTimeout(() => {
         bar.style.width = `${targetW}%`;
-      }, 150 + i * 70);
+      }, 140 + i * 65);
     });
   }
 
@@ -144,7 +146,6 @@
         crimeNextPhaseBtn.textContent = "次へ：10年間の推移を見る →";
       }
     } else {
-      // Phase 3: 10-year trend
       crimeBarsPanel.style.display = "none";
       crimeTrendPanel.style.display = "flex";
       crimeTrendSvg.classList.remove("is-drawn");
@@ -160,8 +161,6 @@
         '警察庁統計でも「留学」の刑法犯検挙人員は2016年の<strong>1,506人→1,077人（▲28.5%）</strong>へ減少（中国籍も<strong>▲24.2%</strong>）。殺人は46.4万人中わずか<strong>6人（0.0013%）</strong>。<br /><br />ただしコロナ禍後の急増に伴う<strong>窃盗・闇バイト</strong>対策は急務です。';
       crimeNextPhaseBtn.textContent = "次のスライドへ（経済の限界）→";
     }
-
-    renderStepDots();
   }
 
   crimeTabs.forEach((tab) => {
@@ -183,49 +182,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     Slides 10 & 11: Tap-to-Spotlight Action Cards
+     Bottom Clickable Sources
      ------------------------------------------------------------------------ */
-  document.querySelectorAll("[data-spotlight-group]").forEach((group) => {
-    const cards = Array.from(group.querySelectorAll(".action-card"));
-    cards.forEach((card) => {
-      const toggleSpotlight = (e) => {
-        if (e.target.closest("a")) return;
-        e.stopPropagation();
-        const already = card.classList.contains("is-spotlight");
-        cards.forEach((c) => c.classList.remove("is-spotlight", "is-dimmed"));
-        if (!already) {
-          card.classList.add("is-spotlight");
-          cards.forEach((c) => {
-            if (c !== card) c.classList.add("is-dimmed");
-          });
-        }
-      };
-      card.addEventListener("click", toggleSpotlight);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleSpotlight(e);
-        }
-      });
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     Step Dots & Bottom Source Chips
-     ------------------------------------------------------------------------ */
-  function renderStepDots() {
-    stepDots.innerHTML = "";
-    const activeSlide = slides[currentIdx];
-    const maxPhase = Number(activeSlide.dataset.maxPhase || "0");
-    if (maxPhase > 1) {
-      for (let i = 1; i <= maxPhase; i++) {
-        const d = document.createElement("span");
-        d.className = "step-dot" + (i === crimePhase ? " is-current" : i < crimePhase ? " is-done" : "");
-        stepDots.appendChild(d);
-      }
-    }
-  }
-
   function renderSources(slideEl) {
     hudSources.innerHTML = "";
     let list = [];
@@ -275,49 +233,31 @@
     const active = slides[currentIdx];
     document.body.dataset.chapter = active.dataset.chapter || "intro";
     hudChapter.textContent = active.dataset.chapterLabel || "";
-    hudSpeaker.dataset.speaker = active.dataset.speaker || "both";
-    hudSpeaker.textContent = active.dataset.speakerLabel || "";
-
-    const numStr = String(currentIdx + 1).padStart(2, "0");
-    const totStr = String(totalSlides).padStart(2, "0");
-    slideCounter.textContent = `${numStr} / ${totStr}`;
     progressBar.style.width = `${((currentIdx + 1) / totalSlides) * 100}%`;
-
-    prevBtn.disabled = currentIdx === 0;
-    nextBtn.disabled = currentIdx === totalSlides - 1;
 
     renderSources(active);
     animateCounts(active);
     animateBars(active);
 
-    // Reset or apply Slide 06 phase
     if (active.dataset.slide === "6") {
       setCrimePhase(opts.crimePhase || 1);
-    } else {
-      renderStepDots();
     }
 
-    // Clear action card spotlights on slide change
-    active.querySelectorAll(".action-card").forEach((c) => {
-      c.classList.remove("is-spotlight", "is-dimmed");
-    });
-
-    // Update URL hash cleanly without scroll jump
     if (history.replaceState) {
       history.replaceState(null, "", `#s${currentIdx + 1}`);
     }
-
-    updateOverviewHighlight();
   }
 
   function stepNext() {
     const active = slides[currentIdx];
     if (active.dataset.slide === "6" && crimePhase < 3) {
       setCrimePhase(crimePhase + 1);
+      flashEdge("right");
       return;
     }
     if (currentIdx < totalSlides - 1) {
       goToSlide(currentIdx + 1);
+      flashEdge("right");
     }
   }
 
@@ -325,42 +265,69 @@
     const active = slides[currentIdx];
     if (active.dataset.slide === "6" && crimePhase > 1) {
       setCrimePhase(crimePhase - 1);
+      flashEdge("left");
       return;
     }
     if (currentIdx > 0) {
       const targetIdx = currentIdx - 1;
       const targetSlide = slides[targetIdx];
       goToSlide(targetIdx, { crimePhase: targetSlide.dataset.slide === "6" ? 3 : 1 });
+      flashEdge("left");
     }
   }
 
-  prevBtn.addEventListener("click", stepPrev);
-  nextBtn.addEventListener("click", stepNext);
-
-  if (nextFromCoverBtn) {
-    nextFromCoverBtn.addEventListener("click", () => goToSlide(1));
-  }
-
   if (startDeckBtn) {
-    startDeckBtn.addEventListener("click", () => {
+    startDeckBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       enterFullscreen();
-      if (!timerRunning) startTimer();
       goToSlide(1);
     });
   }
 
   /* ------------------------------------------------------------------------
-     Keyboard Controls
+     Primary Interaction: Tap/Click Left Half = Prev | Right Half = Next
+     ------------------------------------------------------------------------ */
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchActive = false;
+  let justSwipedAt = 0;
+
+  deckEl.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    touchActive = true;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  deckEl.addEventListener("touchend", (e) => {
+    if (!touchActive || !e.changedTouches.length) return;
+    touchActive = false;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      justSwipedAt = Date.now();
+      if (dx < 0) stepNext();
+      else stepPrev();
+    }
+  }, { passive: true });
+
+  deckEl.addEventListener("click", (e) => {
+    // Ignore right after a swipe gesture
+    if (Date.now() - justSwipedAt < 400) return;
+    // Do not hijack interactive links or buttons (e.g., source links, phase tabs, fullscreen)
+    if (e.target.closest("a, button, [role='tab']")) return;
+    // Left half = Previous, Right half = Next
+    if (e.clientX < window.innerWidth * 0.5) {
+      stepPrev();
+    } else {
+      stepNext();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     Keyboard Controls (Backup for Clickers / Laptops)
      ------------------------------------------------------------------------ */
   window.addEventListener("keydown", (e) => {
-    if (overviewModal.classList.contains("is-open")) {
-      if (e.key === "Escape" || e.key.toLowerCase() === "g") {
-        e.preventDefault();
-        closeOverview();
-      }
-      return;
-    }
-
     if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
       if (document.activeElement && document.activeElement.tagName === "A") return;
       e.preventDefault();
@@ -377,37 +344,8 @@
     } else if (e.key.toLowerCase() === "f") {
       e.preventDefault();
       toggleFullscreen();
-    } else if (e.key.toLowerCase() === "g") {
-      e.preventDefault();
-      openOverview();
     }
   });
-
-  /* ------------------------------------------------------------------------
-     Touch Swipe Navigation (60-inch Iris Android Touch Interactive Board)
-     ------------------------------------------------------------------------ */
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchActive = false;
-
-  const deckEl = document.getElementById("deck");
-  deckEl.addEventListener("touchstart", (e) => {
-    if (e.touches.length !== 1) return;
-    touchActive = true;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  deckEl.addEventListener("touchend", (e) => {
-    if (!touchActive || !e.changedTouches.length) return;
-    touchActive = false;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      if (dx < 0) stepNext();
-      else stepPrev();
-    }
-  }, { passive: true });
 
   /* ------------------------------------------------------------------------
      Fullscreen API
@@ -427,111 +365,15 @@
     }
   }
 
-  fullscreenBtn.addEventListener("click", toggleFullscreen);
+  fullscreenBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleFullscreen();
+  });
 
   document.addEventListener("fullscreenchange", () => {
     const isFs = Boolean(document.fullscreenElement);
     fullscreenBtn.textContent = isFs ? "✕ 全画面終了" : "⛶ 全画面";
     fullscreenBtn.classList.toggle("is-active", isFs);
-  });
-
-  /* ------------------------------------------------------------------------
-     10-Minute Presentation Countdown Timer
-     ------------------------------------------------------------------------ */
-  let remainingSec = 600;
-  let timerRunning = false;
-  let timerHandle = null;
-
-  function renderTimer() {
-    const sign = remainingSec < 0 ? "-" : "";
-    const abs = Math.abs(remainingSec);
-    const m = String(Math.floor(abs / 60)).padStart(2, "0");
-    const s = String(abs % 60).padStart(2, "0");
-    timerBtn.textContent = `${timerRunning ? "⏸" : "⏱"} ${sign}${m}:${s}`;
-    timerBtn.style.color =
-      remainingSec <= 30 ? "var(--accent-crimson)" :
-      remainingSec <= 120 ? "var(--accent-amber)" : "";
-  }
-
-  function startTimer() {
-    if (timerRunning) return;
-    timerRunning = true;
-    timerBtn.classList.add("is-active");
-    renderTimer();
-    timerHandle = setInterval(() => {
-      remainingSec -= 1;
-      renderTimer();
-    }, 1000);
-  }
-
-  function pauseTimer() {
-    timerRunning = false;
-    timerBtn.classList.remove("is-active");
-    clearInterval(timerHandle);
-    timerHandle = null;
-    renderTimer();
-  }
-
-  timerBtn.addEventListener("click", () => {
-    if (timerRunning) pauseTimer();
-    else startTimer();
-  });
-
-  timerBtn.addEventListener("dblclick", (e) => {
-    e.preventDefault();
-    pauseTimer();
-    remainingSec = 600;
-    renderTimer();
-  });
-
-  /* ------------------------------------------------------------------------
-     Overview Modal Grid
-     ------------------------------------------------------------------------ */
-  function buildOverview() {
-    overviewGrid.innerHTML = "";
-    slides.forEach((slide, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "overview-tile";
-      btn.dataset.idx = String(idx);
-      const spk = slide.dataset.speaker || "both";
-      const spkColor =
-        spk === "chin" ? "var(--accent-navy)" :
-        spk === "fan" ? "var(--accent-emerald)" : "var(--accent-crimson)";
-      btn.innerHTML = `
-        <div class="overview-tile-top">
-          <span>SLIDE ${String(idx + 1).padStart(2, "0")} · ${slide.dataset.time || ""}</span>
-          <span style="color:${spkColor};">${slide.dataset.speakerLabel || ""}</span>
-        </div>
-        <strong>${slide.dataset.title || ""}</strong>
-      `;
-      btn.addEventListener("click", () => {
-        closeOverview();
-        goToSlide(idx);
-      });
-      overviewGrid.appendChild(btn);
-    });
-  }
-
-  function updateOverviewHighlight() {
-    overviewGrid.querySelectorAll(".overview-tile").forEach((tile) => {
-      tile.classList.toggle("is-current", Number(tile.dataset.idx) === currentIdx);
-    });
-  }
-
-  function openOverview() {
-    updateOverviewHighlight();
-    overviewModal.classList.add("is-open");
-  }
-
-  function closeOverview() {
-    overviewModal.classList.remove("is-open");
-  }
-
-  overviewBtn.addEventListener("click", openOverview);
-  closeOverviewBtn.addEventListener("click", closeOverview);
-  overviewModal.addEventListener("click", (e) => {
-    if (e.target === overviewModal) closeOverview();
   });
 
   /* ------------------------------------------------------------------------
@@ -547,7 +389,5 @@
     if (target !== currentIdx) goToSlide(target);
   });
 
-  buildOverview();
-  renderTimer();
   goToSlide(readHashSlide());
 })();

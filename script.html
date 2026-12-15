@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>発表台本（10分・ルビ付）｜数字の裏にある、40万人のリアル</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +30,7 @@
       font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       line-height: 2.05;
       overflow-x: hidden;
+      padding-bottom: 92px;
     }
     .toolbar {
       position: sticky;
@@ -38,32 +39,33 @@
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px clamp(14px, 3vw, 36px);
+      padding: 10px clamp(12px, 3vw, 32px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .toolbar-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .btn {
-      padding: 7px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--ink);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-height: 36px;
     }
     .btn:hover { background: #f1f5f9; }
     .btn.is-active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
@@ -72,27 +74,27 @@
     .wrap {
       max-width: 920px;
       margin: 0 auto;
-      padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 28px) 80px;
+      padding: clamp(14px, 2.5vw, 32px) clamp(14px, 3vw, 24px) 24px;
     }
     .doc-head {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: clamp(20px, 3vw, 32px);
-      margin-bottom: 24px;
-      box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      padding: clamp(16px, 2.4vw, 26px);
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
     }
     .doc-head h1 {
-      margin: 6px 0 8px;
+      margin: 6px 0 6px;
       font-family: "Shippori Mincho", serif;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.3rem, 2.6vw, 1.95rem);
       line-height: 1.3;
     }
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.85rem;
+      gap: 8px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
     }
@@ -100,24 +102,35 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: clamp(18px, 2.5vw, 28px);
-      margin-bottom: 18px;
+      padding: clamp(16px, 2.5vw, 28px);
+      margin-bottom: 16px;
       box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.07);
       transition: opacity 0.25s ease;
+    }
+    /* Single-slide mobile focus mode (default) */
+    body.single-mode .doc-head { display: none; }
+    body.single-mode .slide-block { display: none; }
+    body.single-mode .slide-block.is-current {
+      display: block;
+      animation: fadeSlide 0.28s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .slide-block-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
     .slide-tag {
       font-family: "DM Mono", monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       padding: 4px 11px;
       border-radius: 999px;
@@ -127,7 +140,7 @@
     }
     .time-tag {
       font-family: "DM Mono", monospace;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--both);
       background: var(--both-bg);
@@ -136,7 +149,7 @@
     }
     .slide-heading {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--ink);
     }
@@ -148,13 +161,13 @@
       background: #fef3c7;
       border-left: 4px solid #d97706;
       color: #92400e;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       line-height: 1.5;
     }
     .speech-turn {
       margin: 12px 0;
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-radius: 14px;
       border-left: 5px solid var(--chin);
       background: var(--chin-bg);
@@ -200,105 +213,162 @@
     body.filter-chin .speech-turn[data-who="fan"] { opacity: 0.28; }
     body.filter-fan .speech-turn[data-who="chin"] { opacity: 0.28; }
 
+    /* Sticky Bottom Mobile Navigation Bar (Prev / Current / Next) */
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(17, 24, 39, 0.12);
+      padding: 10px clamp(12px, 3vw, 28px) max(10px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .nav-big-btn {
+      min-height: 50px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .nav-big-btn--next {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .nav-big-btn:active { transform: scale(0.97); }
+    .nav-big-btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .nav-select {
+      min-height: 50px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Mono", monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
     @media print {
-      .toolbar { display: none; }
-      body { background: #ffffff; }
+      .toolbar, .mobile-nav { display: none !important; }
+      body { background: #ffffff; padding-bottom: 0; }
+      body.single-mode .doc-head,
+      body.single-mode .slide-block { display: block !important; }
       .slide-block { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
     }
   </style>
 </head>
-<body>
+<body class="single-mode">
   <header class="toolbar">
     <div class="toolbar-group">
-      <a class="btn" href="./index.html">← スライドへ戻る</a>
+      <button type="button" class="btn is-active" id="modeToggle">1枚ずつ表示</button>
       <button type="button" class="btn is-active" data-filter="all">全員</button>
-      <button type="button" class="btn btn--chin" data-filter="chin">チン強調</button>
-      <button type="button" class="btn btn--fan" data-filter="fan">ファン強調</button>
+      <button type="button" class="btn btn--chin" data-filter="chin">チン</button>
+      <button type="button" class="btn btn--fan" data-filter="fan">ファン</button>
     </div>
     <div class="toolbar-group">
       <button type="button" class="btn is-active" id="rubyToggle">ルビ ON</button>
-      <button type="button" class="btn" id="fsDown">文字－</button>
-      <button type="button" class="btn" id="fsUp">文字＋</button>
-      <button type="button" class="btn" id="timerBtn">⏱ 00:00 / 10:00</button>
-      <button type="button" class="btn" onclick="window.print()">🖨 印刷 / PDF</button>
+      <button type="button" class="btn" id="fsDown">－</button>
+      <button type="button" class="btn" id="fsUp">＋</button>
+      <button type="button" class="btn" id="timerBtn">⏱ 00:00</button>
+      <button type="button" class="btn" onclick="window.print()">🖨 PDF</button>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="scriptWrap">
     <section class="doc-head">
       <div class="meta-row">
         <span>発表者：チン ／ ファン</span>
         <span>・</span>
-        <span>想定時間：約10分00秒（約2,950字・毎分約300字＋間・切替）</span>
-        <span>・</span>
-        <span>全13スライド連動</span>
+        <span>想定時間：約10分00秒（全14スライド連動）</span>
       </div>
       <h1>数字の裏にある、40万人のリアル<br />――馬喰町事件から読み解く、留学生の真実と私たちにできること</h1>
-      <div style="font-size:0.88rem;color:var(--muted);">
-        ※ 青枠＝<strong>チン担当</strong>（中国人留学生データ・個人アクション）／ 緑枠＝<strong>ファン担当</strong>（全体留学生・犯罪率・心理調査・語校改革）／ 黄枠＝<strong>スライド切替・クリック操作の合図</strong>。
+      <div style="font-size:0.86rem;color:var(--muted);">
+        ※ 青枠＝<strong>チン担当</strong> ／ 緑枠＝<strong>ファン担当</strong> ／ 黄枠＝<strong>大画面の操作合図（右側タップで次へ・左側タップで戻る）</strong>。
       </div>
     </section>
 
     <!-- SLIDE 01 -->
-    <article class="slide-block">
+    <article class="slide-block is-current" data-idx="1">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s1" target="_blank">SLIDE 01</a>
           <h2 class="slide-heading">オープニング＆フック</h2>
         </div>
-        <span class="time-tag">00:00 – 00:35（35秒）</span>
+        <span class="time-tag">00:00 – 00:30（30秒）</span>
       </div>
-      <div class="cue">▶ Slide 01 表示中（全画面ON・タイマースタート）</div>
+      <div class="cue">▶ Slide 01 表示中（表紙「全画面で発表を始める」をタップして開始）</div>
 
       <div class="speech-turn" data-who="chin">
-        <div class="who-label">● チン（00:00 – 00:20）</div>
+        <div class="who-label">● チン（00:00 – 00:18）</div>
         <p class="speech-text">
-          みなさん、こんにちは。<span class="stage-dir">（一礼・間：2秒）</span><br />
-          11月30日、東京のJR<ruby>馬喰町駅<rt>ばくろちょうえき</rt></ruby>で、19<ruby>歳<rt>さい</rt></ruby>の女子大学生の<ruby>命<rt>いのち</rt></ruby>が<ruby>奪<rt>うば</rt></ruby>われました。<ruby>逮捕<rt>たいほ</rt></ruby>されたのは、20<ruby>歳<rt>さい</rt></ruby>の中国籍の語学学校<ruby>留学生<rt>りゅうがくせい</rt></ruby>です。まず、<ruby>被害者<rt>ひがいしゃ</rt></ruby>の方とご<ruby>遺族<rt>いぞく</rt></ruby>に、心から<ruby>哀悼<rt>あいとう</rt></ruby>の<ruby>意<rt>い</rt></ruby>を<ruby>表<rt>ひょう</rt></ruby>します。<span class="stage-dir">（静かに一礼）</span>
+          みなさん、こんにちは。<span class="stage-dir">（一礼・間：1.5秒）</span><br />
+          11月30日、東京のJR<ruby>馬喰町駅<rt>ばくろちょうえき</rt></ruby>で、19<ruby>歳<rt>さい</rt></ruby>の女子大学生の<ruby>命<rt>いのち</rt></ruby>が<ruby>奪<rt>うば</rt></ruby>われました。<ruby>逮捕<rt>たいほ</rt></ruby>されたのは20<ruby>歳<rt>さい</rt></ruby>の中国籍の語学学校<ruby>留学生<rt>りゅうがくせい</rt></ruby>です。まず、<ruby>被害者<rt>ひがいしゃ</rt></ruby>の方とご<ruby>遺族<rt>いぞく</rt></ruby>に心から<ruby>哀悼<rt>あいとう</rt></ruby>の<ruby>意<rt>い</rt></ruby>を<ruby>表<rt>ひょう</rt></ruby>します。<span class="stage-dir">（静かに一礼）</span>
         </p>
       </div>
 
       <div class="speech-turn" data-who="fan">
-        <div class="who-label">● ファン（00:20 – 00:35）</div>
+        <div class="who-label">● ファン（00:18 – 00:30）</div>
         <p class="speech-text">
-          事件後、SNSでは「留学生は<ruby>危険<rt>きけん</rt></ruby>だ」という声と、留学生の不安が<ruby>広<rt>ひろ</rt></ruby>がりました。今日、チンとファンの二人で、<ruby>感情<rt>かんじょう</rt></ruby>ではなく<strong>データ</strong>から<ruby>真実<rt>しんじつ</rt></ruby>を<ruby>語<rt>かた</rt></ruby>ります。<strong>「数字の<ruby>裏<rt>うら</rt></ruby>にある、40万人のリアル」</strong>です。
+          事件後、SNSでは「留学生は<ruby>危険<rt>きけん</rt></ruby>だ」という声と不安が<ruby>広<rt>ひろ</rt></ruby>がりました。今日、チンとファンの二人で、<ruby>感情<rt>かんじょう</rt></ruby>ではなく<strong>データ</strong>から<ruby>真実<rt>しんじつ</rt></ruby>を<ruby>語<rt>かた</rt></ruby>ります。<strong>「数字の<ruby>裏<rt>うら</rt></ruby>にある、40万人のリアル」</strong>です。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 02 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="2">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s2" target="_blank">SLIDE 02</a>
           <h2 class="slide-heading">事件の経緯と本日の分析軸</h2>
         </div>
-        <span class="time-tag">00:35 – 01:20（45秒）</span>
+        <span class="time-tag">00:30 – 01:10（40秒）</span>
       </div>
-      <div class="cue">▶ Slide 02 へ切替（タイムラインが左から自動で展開）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 02（献花写真＋経緯タイムライン）</div>
 
       <div class="speech-turn" data-who="chin">
-        <div class="who-label">● チン（00:35 – 01:20）</div>
+        <div class="who-label">● チン（00:30 – 01:10）</div>
         <p class="speech-text">
           <ruby>容疑者<rt>ようぎしゃ</rt></ruby>は今年10月に<ruby>来日<rt>らいにち</rt></ruby>したばかりでした。2か月後の11月30日、中国にいる母との電話<ruby>口論<rt>こうろん</rt></ruby>のあと、ホームドアのない駅で<ruby>面識<rt>めんしき</rt></ruby>のない女性を<ruby>線路<rt>せんろ</rt></ruby>へ<ruby>突<rt>つ</rt></ruby>き<ruby>落<rt>お</rt></ruby>としました。中国での<ruby>精神科<rt>せいしんか</rt></ruby><ruby>通院歴<rt>つういんれき</rt></ruby>や<ruby>向精神薬<rt>こうせいしんやく</rt></ruby><ruby>所持<rt>しょじ</rt></ruby>も報じられ、きのう12月14日から<ruby>鑑定留置<rt>かんていりゅうち</rt></ruby>が始まっています。<span class="stage-dir">（間：1.5秒）</span><br />
-          個人の<ruby>凶行<rt>きょうこう</rt></ruby>は<ruby>断<rt>だん</rt></ruby>じて<ruby>許<rt>ゆる</rt></ruby>されません。その上で、中国人留学生データを私チンが、全体留学生の<ruby>犯罪率<rt>はんざいりつ</rt></ruby>・生活・<ruby>心理調査<rt>しんりちょうさ</rt></ruby>をファンが<ruby>検証<rt>けんしょう</rt></ruby>し、最後に私たちと語校ができる<ruby>対策<rt>たいさく</rt></ruby>を提案します。
+          個人の<ruby>凶行<rt>きょうこう</rt></ruby>は<ruby>断<rt>だん</rt></ruby>じて<ruby>許<rt>ゆる</rt></ruby>されません。その上で、中国人留学生データを私チンが、全体留学生の<ruby>犯罪率<rt>はんざいりつ</rt></ruby>・生活・<ruby>心理調査<rt>しんりちょうさ</rt></ruby>をファンが<ruby>検証<rt>けんしょう</rt></ruby>し、私たちと語校ができる<ruby>対策<rt>たいさく</rt></ruby>を提案します。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 03 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="3">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s3" target="_blank">SLIDE 03</a>
           <h2 class="slide-heading">過去最多40.8万人・中国人留学生の現在地</h2>
         </div>
-        <span class="time-tag">01:20 – 02:05（45秒）</span>
+        <span class="time-tag">01:10 – 01:50（40秒）</span>
       </div>
-      <div class="cue">▶ Slide 03 へ切替（408,069人・131,097人のカウントアップ）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 03（408,069人・131,097人＋高田馬場写真）</div>
 
       <div class="speech-turn" data-who="chin">
-        <div class="who-label">● チン（01:20 – 02:05）</div>
+        <div class="who-label">● チン（01:10 – 01:50）</div>
         <p class="speech-text">
           JASSOが今年5月に<ruby>公表<rt>こうひょう</rt></ruby>した最新<ruby>調査<rt>ちょうさ</rt></ruby>です。日本の外国人留学生は<ruby>史上初<rt>しじょうはつ</rt></ruby>の40万人<ruby>突破<rt>とっぱ</rt></ruby>、<strong>40万8,069人</strong>。うち中国は<strong>13万1,097人</strong>、32.1％で第1位です。<br />
           右のグラフをご覧ください。中国人留学生の<strong>75.3％、約9万9,000人</strong>はすでに大学・大学院・専門学校に<ruby>在籍<rt>ざいせき</rt></ruby>し、<ruby>高等教育<rt>こうとうきょういく</rt></ruby>全体で36.9％と<ruby>圧倒的<rt>あっとうてき</rt></ruby>1位です。一方、日本語学校は<strong>24.7％、3万2,364人</strong>。ここが来日直後の最初の<ruby>関門<rt>かんもん</rt></ruby>になっています。
@@ -307,211 +377,222 @@
     </article>
 
     <!-- SLIDE 04 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="4">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s4" target="_blank">SLIDE 04</a>
           <h2 class="slide-heading">進学率と就職率――「語校」と「大学」の分かれ道</h2>
         </div>
-        <span class="time-tag">02:05 – 02:55（50秒）</span>
+        <span class="time-tag">01:50 – 02:35（45秒）</span>
       </div>
-      <div class="cue">▶ Slide 04 へ切替（左バー → 右の黒カード「16,192人」を指す）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 04（進路バー → 右の黒カード「16,192人」）</div>
 
       <div class="speech-turn" data-who="chin">
-        <div class="who-label">● チン（02:05 – 02:55）</div>
+        <div class="who-label">● チン（01:50 – 02:35）</div>
         <p class="speech-text">
-          次に<ruby>進学率<rt>しんがくりつ</rt></ruby>と<ruby>就職率<rt>しゅうしょくりつ</rt></ruby>です。JASSOの最新<ruby>進路調査<rt>しんろちょうさ</rt></ruby>では、日本語学校卒業生の<strong>78.1％が国内進学</strong>、直接の国内就職はわずか<strong>9.9％</strong>です。<br />
-          大学・大学院・専門学校全体では国内就職率が<strong>38.8％</strong>。大学学部は39.2％、修士は35.2％、専門学校は43.5％となっています。<br />
+          次に<ruby>進学率<rt>しんがくりつ</rt></ruby>と<ruby>就職率<rt>しゅうしょくりつ</rt></ruby>です。JASSO最新<ruby>進路調査<rt>しんろちょうさ</rt></ruby>では、日本語学校卒業生の<strong>78.1％が国内進学</strong>、直接の国内就職はわずか<strong>9.9％</strong>です。<br />
+          大学・大学院・専門学校全体では国内就職率が<strong>38.8％</strong>。大学学部は39.2％、修士35.2％、専門学校43.5％です。<br />
           そして右側、先月11月<ruby>公表<rt>こうひょう</rt></ruby>の<ruby>出入国在留管理庁<rt>しゅつにゅうこくざいりゅうかんりちょう</rt></ruby>データです。日本企業への就職<ruby>許可<rt>きょか</rt></ruby>4万501人のうち、<strong>中国出身は1万6,192人、全体の40.0％</strong>で前年比11.6％増。<ruby>圧倒的<rt>あっとうてき</rt></ruby>1位として日本社会を<ruby>支<rt>ささ</rt></ruby>えています。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 05 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="5">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s5" target="_blank">SLIDE 05</a>
           <h2 class="slide-heading">「日本で働きたい」理想と現実の3つの壁</h2>
         </div>
-        <span class="time-tag">02:55 – 03:45（50秒）</span>
+        <span class="time-tag">02:35 – 03:20（45秒）</span>
       </div>
-      <div class="cue">▶ Slide 05 へ切替（3つの壁を左→中央→右と順に指す）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 05（3つの壁）</div>
 
       <div class="speech-turn" data-who="chin">
-        <div class="who-label">● チン（02:55 – 03:45）</div>
+        <div class="who-label">● チン（02:35 – 03:20）</div>
         <p class="speech-text">
           しかし、その裏には<strong>3つの<ruby>壁<rt>かべ</rt></ruby></strong>があります。<br />
           1つ目、希望と実績の壁。日本就職を望む学生は<strong>54.4％</strong>ですが、実際の国内就職率は<strong>38.8％</strong>。大学学部でも24.1％が帰国しています。<br />
           2つ目、学歴と<ruby>待遇<rt>たいぐう</rt></ruby>の壁。<ruby>就労<rt>しゅうろう</rt></ruby>許可の92.9％は大学・専門卒で、就職先の54.6％は100人<ruby>未満<rt>みまん</rt></ruby>の中小企業、65.7％は月収25万円未満です。<br />
-          3つ目、言葉と人間関係の壁。就活不安の上位は「日本語が通じるか」48.1％、「職場の人間関係」47.6％です。<span class="stage-dir">（ファンへ視線を送る）</span><br />
-          では、全体留学生の犯罪率と生活の現実を、ファンさんに<ruby>交代<rt>こうたい</rt></ruby>します。
+          3つ目、言葉と人間関係の壁。就活不安の上位は「日本語が通じるか」48.1％、「職場の人間関係」47.6％です。<span class="stage-dir">（ファンへ交代）</span><br />
+          では、全体留学生の犯罪率と生活の現実をファンさんに<ruby>交代<rt>こうたい</rt></ruby>します。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 06 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="6">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s6" target="_blank">SLIDE 06</a>
           <h2 class="slide-heading">★核心反転：犯罪率の「年齢構成の罠」</h2>
         </div>
-        <span class="time-tag">03:45 – 04:50（65秒）</span>
+        <span class="time-tag">03:20 – 04:20（60秒）</span>
       </div>
-      <div class="cue">▶ Slide 06 へ切替（初期表示＝STEP 1「表面の比較」）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 06（最初は STEP 1「表面の比較」）</div>
 
       <div class="speech-turn" data-who="fan">
-        <div class="who-label">● ファン（03:45 – 04:50）</div>
+        <div class="who-label">● ファン（03:20 – 04:20）</div>
         <p class="speech-text">
-          ファンです。よく言われる「留学生は犯罪率が高い」という説を、公的統計で<ruby>検証<rt>けんしょう</rt></ruby>します。<br />
-          2024年の人口10万人あたり<ruby>刑法犯<rt>けいほうはん</rt></ruby><ruby>検挙人員<rt>けんきょじんいん</rt></ruby>は、日本全体172.8人に対し、<ruby>正規滞在<rt>せいきたいざい</rt></ruby>の全留学生は208.1人。一見、高く見えますよね。<span class="stage-dir">（間：2秒）</span><br />
-          しかし日本総人口の約3割は、犯罪率が<ruby>極<rt>きわ</rt></ruby>めて低い65歳以上の<ruby>高齢者<rt>こうれいしゃ</rt></ruby>です。留学生はほぼ全員が若者です。<br />
-          <span class="cue">▶ タップ / →キー（STEP 2：同世代バーを展開！）</span><br />
-          法務省『<ruby>犯罪白書<rt>はんざいはくしょ</rt></ruby>』で<strong>同世代</strong>に<ruby>揃<rt>そろ</rt></ruby>えると、結果は<ruby>逆転<rt>ぎゃくてん</rt></ruby>します。日本20代は<strong>265.9人</strong>、14〜19歳は<strong>341.5人</strong>。全留学生208.1人、中国籍183.8人は<strong>同世代より明確に低い</strong>のです。99.7％以上は<ruby>無犯罪<rt>むはんざい</rt></ruby>です。<br />
-          <span class="cue">▶ タップ / →キー（STEP 3：10年間の推移グラフを展開！）</span><br />
-          警察庁データでも、留学生が1.7倍に増えた10年間で、留学の検挙人員は<strong>28.5％減少</strong>、中国籍も<strong>24.2％減少</strong>。2025年の<ruby>殺人<rt>さつじん</rt></ruby>は46万人超で6人、0.0013％です。ただし近年の<ruby>窃盗<rt>せっとう</rt></ruby>や<ruby>闇<rt>やみ</rt></ruby>バイト増加は直視すべき課題です。
+          ファンです。「留学生は犯罪率が高い」という説を公的統計で<ruby>検証<rt>けんしょう</rt></ruby>します。<br />
+          2024年の人口10万人あたり<ruby>刑法犯<rt>けいほうはん</rt></ruby><ruby>検挙人員<rt>けんきょじんいん</rt></ruby>は、日本全体172.8人に対し、<ruby>正規滞在<rt>せいきたいざい</rt></ruby>の全留学生は208.1人。一見高く見えます。<span class="stage-dir">（間：1.5秒）</span>しかし日本総人口の約3割は、犯罪率が<ruby>極<rt>きわ</rt></ruby>めて低い65歳以上の<ruby>高齢者<rt>こうれいしゃ</rt></ruby>です。<br />
+          <span class="cue">▶ 大画面の右側をタップ（STEP 2：同世代バーを展開！）</span><br />
+          法務省『<ruby>犯罪白書<rt>はんざいはくしょ</rt></ruby>』で<strong>同世代</strong>に<ruby>揃<rt>そろ</rt></ruby>えると<ruby>逆転<rt>ぎゃくてん</rt></ruby>します。日本20代は<strong>265.9人</strong>、14〜19歳は<strong>341.5人</strong>。全留学生208.1人、中国籍183.8人は<strong>同世代より明確に低い</strong>のです。99.7％以上は<ruby>無犯罪<rt>むはんざい</rt></ruby>です。<br />
+          <span class="cue">▶ 大画面の右側をタップ（STEP 3：10年間の推移グラフを展開！）</span><br />
+          警察庁データでも、留学生が1.7倍に増えた10年間で留学の検挙人員は<strong>28.5％減少</strong>、中国籍も<strong>24.2％減少</strong>。2025年の<ruby>殺人<rt>さつじん</rt></ruby>は46万人超で6人、0.0013％です。ただし近年の<ruby>窃盗<rt>せっとう</rt></ruby>や<ruby>闇<rt>やみ</rt></ruby>バイト増加は直視すべき課題です。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 07 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="7">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s7" target="_blank">SLIDE 07</a>
-          <h2 class="slide-heading">目を背けてはいけない「経済の限界」</h2>
+          <h2 class="slide-heading">経済の限界（当時の最低賃金基準つき）</h2>
         </div>
-        <span class="time-tag">04:50 – 05:40（50秒）</span>
+        <span class="time-tag">04:20 – 05:05（45秒）</span>
       </div>
-      <div class="cue">▶ Slide 07 へ切替（4カードと奨学金バー展開）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 07（経済データ＋令和5年度最低賃金）</div>
 
       <div class="speech-turn" data-who="fan">
-        <div class="who-label">● ファン（04:50 – 05:40）</div>
+        <div class="who-label">● ファン（04:20 – 05:05）</div>
         <p class="speech-text">
-          <ruby>偏見<rt>へんけん</rt></ruby>は否定します。ですが、留学生が抱える<strong>経済の限界</strong>からは目を背けません。<br />
-          JASSO生活<ruby>実態調査<rt>じったいちょうさ</rt></ruby>では、苦労1位が「物価が高い」<strong>71.4％</strong>。東京の月支出は学費込みで<strong>19万9,000円</strong>です。<br />
-          特に深刻なのが「<ruby>奨学金<rt>しょうがくきん</rt></ruby>の語校ギャップ」です。大学学部は<strong>51.5％</strong>が<ruby>受給<rt>じゅきゅう</rt></ruby>する一方、日本語学校はわずか<strong>13.2％</strong>、月3万5,000円。<br />
-          そのため語校生の<strong>71.5％</strong>がバイトをし、全体の54.9％、奨学金なしでは<strong>62.2％</strong>が週20時間以上働いています。生活維持のため時給1,000円台の<ruby>軽労働<rt>けいろうどう</rt></ruby>に<ruby>追<rt>お</rt></ruby>われる生活が、<ruby>違法<rt>いほう</rt></ruby>バイトや窃盗のリスクにつながっています。
+          <ruby>偏見<rt>へんけん</rt></ruby>は否定します。ですが、留学生の<strong>経済の限界</strong>は直視します。<br />
+          JASSO生活<ruby>実態調査<rt>じったいちょうさ</rt></ruby>では苦労1位が「物価が高い」<strong>71.4％</strong>、東京の月支出は<strong>19万9,000円</strong>。さらに<ruby>奨学金<rt>しょうがくきん</rt></ruby>は大学学部51.5％に対し、日本語学校はわずか<strong>13.2％</strong>です。<br />
+          そのため語校生の<strong>71.5％</strong>がバイトをし、全体の54.9％が週20時間以上働きます。過半数の50.2％が時給1,000〜1,200円未満ですが、調査当時の令和5年度<ruby>最低賃金<rt>さいていちんぎん</rt></ruby>は<strong>全国平均1,004円・東京1,113円</strong>。まさに最低賃金ギリギリの<ruby>軽労働<rt>けいろうどう</rt></ruby>に<ruby>追<rt>お</rt></ruby>われているのが現実です。
         </p>
       </div>
     </article>
 
-    <!-- SLIDE 08 -->
-    <article class="slide-block">
+    <!-- SLIDE 08 (NEW) -->
+    <article class="slide-block" data-idx="8">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s8" target="_blank">SLIDE 08</a>
-          <h2 class="slide-heading">最も危険な死角――「来日初期 × 語校 × 孤立」</h2>
+          <h2 class="slide-heading">★縮図：中国人留学生の「閉じた生活圏」</h2>
         </div>
-        <span class="time-tag">05:40 – 06:25（45秒）</span>
+        <span class="time-tag">05:05 – 05:50（45秒）</span>
       </div>
-      <div class="cue">▶ Slide 08 へ切替（孤立37.7%・我慢10.3% → 下段の馬喰町事件との交差点）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 08（4要素ループ＋FNN私塾写真＋街景）</div>
 
-      <div class="speech-turn" data-who="fan">
-        <div class="who-label">● ファン（05:40 – 06:25）</div>
+      <div class="speech-turn" data-who="chin">
+        <div class="who-label">● チン（05:05 – 05:50）</div>
         <p class="speech-text">
-          そして最大の<ruby>死角<rt>しかく</rt></ruby>が<strong>「孤立」</strong>です。<br />
-          授業以外で日本人と交流していない割合は、大学学部19.2％に対し、日本語学校は<strong>37.7％と約2倍</strong>。2.6人に1人が日常で日本人と交流ゼロです。<br />
-          さらに体調不良時に「病院にも薬局にも行かず<ruby>我慢<rt>がまん</rt></ruby>した」は、6.9％から8.3％、そして<strong>10.3％</strong>へと悪化。学校医務室の利用も9.9％だけです。<br />
-          <strong>「来日2か月」×「孤立しやすい語校」×「母国通院歴が<ruby>未共有<rt>みきょうゆう</rt></ruby>のまま家族<ruby>断絶<rt>だんぜつ</rt></ruby>」</strong>――。馬喰町事件は、この最悪の死角が重なった点で起きました。
+          ここで中国人留学生を<ruby>縮図<rt>しゅくず</rt></ruby>に、もう一つの現実を見てください。<br />
+          高田馬場などの取材記事が指摘するのが、<strong>「語校・<ruby>私塾<rt>しじゅく</rt></ruby>・寮・バイト」の<ruby>閉<rt>と</rt></ruby>じた生活圏</strong>です。午前は同国人の多い語学学校、午後は右上の写真のような中国語だけで受験対策をする私塾へ通うダブルスクール。帰宅すればワンルームの一人暮らしで、部屋探しやバイト、相談もすべてWeChatや小紅書で<ruby>完結<rt>かんけつ</rt></ruby>します。<br />
+          ダイヤモンド・オンラインの取材では、<strong>「一日に使う日本語は、コンビニの『大丈夫です』だけ」</strong>と語る留学生もいました。便利な同郷ネットワークが、かえって日本社会と<ruby>隔絶<rt>かくぜつ</rt></ruby>された<ruby>閉塞<rt>へいそく</rt></ruby>空間を生んでいるのです。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 09 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="9">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s9" target="_blank">SLIDE 09</a>
-          <h2 class="slide-heading">心の声――留学生メンタルヘルス調査が示す現実</h2>
+          <h2 class="slide-heading">最も危険な死角――「語校 × 来日初期 × 孤立」</h2>
         </div>
-        <span class="time-tag">06:25 – 07:20（55秒）</span>
+        <span class="time-tag">05:50 – 06:30（40秒）</span>
       </div>
-      <div class="cue">▶ Slide 09 へ切替（3つの心理・学術調査）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 09（孤立37.7%・我慢10.3%・孤独写真＋馬喰町交差点）</div>
 
       <div class="speech-turn" data-who="fan">
-        <div class="who-label">● ファン（06:25 – 07:20）</div>
+        <div class="who-label">● ファン（05:50 – 06:30）</div>
         <p class="speech-text">
-          これを<ruby>裏付<rt>うらづ</rt></ruby>ける3つの<strong>心理調査</strong>があります。<br />
-          左、2024年の『CAMPUS HEALTH』調査では、大学入学前の中国人留学生240名のうち<strong>30.9％、約3人に1人</strong>に<ruby>抑<rt>よく</rt></ruby>うつ<ruby>症状<rt>しょうじょう</rt></ruby>が見られました。<br />
-          中央、日本社会学会の全国1,122人調査では、在日外国人の抑うつ<ruby>傾向<rt>けいこう</rt></ruby>が<strong>24.3％</strong>と日本人比で10ポイント以上高く、13.0％が「誰にも相談できなかった」と回答。高リスク条件は<strong>「<ruby>若年<rt>じゃくねん</rt></ruby>」「日本語力不足」「<ruby>単身<rt>たんしん</rt></ruby>」「相談相手なし」</strong>です。<br />
-          右、JAFSAの53カ国分析でも、<strong>「母国<ruby>病歴<rt>びょうれき</rt></ruby>の<ruby>未把握<rt>みはあく</rt></ruby>」「低受診からの<ruby>急激<rt>きゅうげき</rt></ruby>な<ruby>重症化<rt>じゅうしょうか</rt></ruby>」</strong>が<ruby>警告<rt>けいこく</rt></ruby>されています。<span class="stage-dir">（間：1.5秒）</span><br />
-          つまり危険サインはデータで見えていました。では何を変えるか、まずチンさんから留学生自身の行動を提案します。
+          その<ruby>閉塞<rt>へいそく</rt></ruby>は統計にもはっきり出ています。<br />
+          授業以外で日本人と交流していない割合は、大学学部19.2％に対し、日本語学校は<strong>37.7％と約2倍</strong>。さらに体調不良時に「病院にも薬局にも行かず<ruby>我慢<rt>がまん</rt></ruby>した」は6.9％→8.3％→<strong>10.3％</strong>へと悪化、学校医務室の利用も9.9％だけです。<br />
+          <strong>「来日2か月」×「孤立しやすい語校」×「母国通院歴が<ruby>未共有<rt>みきょうゆう</rt></ruby>のまま家族<ruby>断絶<rt>だんぜつ</rt></ruby>」</strong>――。馬喰町事件は、まさにこの最悪の<ruby>死角<rt>しかく</rt></ruby>が重なった点で起きました。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 10 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="10">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s10" target="_blank">SLIDE 10</a>
-          <h2 class="slide-heading">Part 2-A：留学生である「私たち」ができる3つの行動</h2>
+          <h2 class="slide-heading">心の声――留学生メンタルヘルス調査</h2>
         </div>
-        <span class="time-tag">07:20 – 08:15（55秒）</span>
+        <span class="time-tag">06:30 – 07:20（50秒）</span>
       </div>
-      <div class="cue">▶ Slide 10 へ切替（各カードをタップしてスポットライト強調）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 10（3つの心理・学術調査）</div>
 
-      <div class="speech-turn" data-who="chin">
-        <div class="who-label">● チン（07:20 – 08:15）</div>
+      <div class="speech-turn" data-who="fan">
+        <div class="who-label">● ファン（06:30 – 07:20）</div>
         <p class="speech-text">
-          第2部です。まず私たち留学生ができる3つの行動です。<br />
-          <span class="cue">▶ カード01をタップ</span><br />
-          1つ目、<strong>「来日90日のセーフティネット」</strong>を自分で作る。入管庁FRESCや多言語相談、母国語クリニックを元気なうちに登録し、我慢せず早めに助けを呼びます。<br />
-          <span class="cue">▶ カード02をタップ</span><br />
-          2つ目、<strong>データに基づく早期キャリア設計</strong>。語校のうちから大学・専門の要件や中小企業中心の現実を知り、バイト<ruby>偏重<rt>へんちょう</rt></ruby>を防いで日本語力に投資します。<br />
-          <span class="cue">▶ カード03をタップ</span><br />
-          3つ目、<strong>ピア・サポートと<ruby>境界線<rt>きょうかいせん</rt></ruby></strong>。仲間の欠席に「大丈夫？」と声をかけ合い、闇バイトを断る<ruby>自律<rt>じりつ</rt></ruby>で、99.7％の<ruby>誠実<rt>せいじつ</rt></ruby>な留学生の信頼を自ら守ります。
+          これを<ruby>裏付<rt>うらづ</rt></ruby>ける3つの<strong>心理調査</strong>があります。<br />
+          左、2024年の『CAMPUS HEALTH』調査では、大学入学前の中国人留学生240名のうち<strong>30.9％、約3人に1人</strong>に<ruby>抑<rt>よく</rt></ruby>うつ<ruby>症状<rt>しょうじょう</rt></ruby>が見られました。<br />
+          中央、日本社会学会の全国1,122人調査では、在日外国人の抑うつ<ruby>傾向<rt>けいこう</rt></ruby>が<strong>24.3％</strong>と日本人比で10ポイント以上高く、13.0％が「誰にも相談せず」と回答。高リスク条件は<strong>「<ruby>若年<rt>じゃくねん</rt></ruby>」「日本語力不足」「<ruby>単身<rt>たんしん</rt></ruby>」「相談相手なし」</strong>です。<br />
+          右、JAFSAの53カ国分析でも、<strong>「母国<ruby>病歴<rt>びょうれき</rt></ruby>の<ruby>未把握<rt>みはあく</rt></ruby>」「低受診からの<ruby>急激<rt>きゅうげき</rt></ruby>な<ruby>重症化<rt>じゅうしょうか</rt></ruby>」</strong>が<ruby>警告<rt>けいこく</rt></ruby>されています。では何を変えるか、まずチンさんから留学生自身の行動を提案します。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 11 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="11">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s11" target="_blank">SLIDE 11</a>
-          <h2 class="slide-heading">Part 2-B：日本語学校に求められる3つの変革</h2>
+          <h2 class="slide-heading">Part 2-A：留学生である「私たち」ができる3つの行動</h2>
         </div>
-        <span class="time-tag">08:15 – 09:10（55秒）</span>
+        <span class="time-tag">07:20 – 08:10（50秒）</span>
       </div>
-      <div class="cue">▶ Slide 11 へ切替（各改革カードをタップ強調）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 11（3つのアクション）</div>
 
-      <div class="speech-turn" data-who="fan">
-        <div class="who-label">● ファン（08:15 – 09:10）</div>
+      <div class="speech-turn" data-who="chin">
+        <div class="who-label">● チン（07:20 – 08:10）</div>
         <p class="speech-text">
-          次に、文部科学省の<strong>「<ruby>認定日本語教育機関<rt>にんていにほんごきょういくきかん</rt></ruby>」</strong>制度と連動した、語学学校の3つの<ruby>変革<rt>へんかく</rt></ruby>を提案します。<br />
-          <span class="cue">▶ カード01をタップ</span><br />
-          1つ目、<strong>「出席率管理」から「心の見守り」へ</strong>。生活指導担当者を<ruby>実質化<rt>じっしつか</rt></ruby>し、来日3か月以内の全員面談と母国語オンライン相談を導入。欠席を心のSOSとして早期に拾います。<br />
-          <span class="cue">▶ カード02をタップ</span><br />
-          2つ目、<strong>「<ruby>排除<rt>はいじょ</rt></ruby>」ではなく「医療の<ruby>継続接続<rt>けいぞくせつぞく</rt></ruby>」</strong>。<ruby>既往歴<rt>きおうれき</rt></ruby>や<ruby>服薬<rt>ふくやく</rt></ruby>を隠させず、秘密<ruby>厳守<rt>げんしゅ</rt></ruby>で来日直後から日本の多言語医療へつなぎます。<br />
-          <span class="cue">▶ カード03をタップ</span><br />
-          3つ目、<strong>「孤立率37.7％」を破る地域・大学連携</strong>。日本人学生との定期交流と奨学金・企業見学会を標準化し、語校を日本社会への安全な<ruby>玄関<rt>げんかん</rt></ruby>へ進化させます。
+          第2部です。まず私たち留学生ができる3つの行動です。<br />
+          1つ目、<strong>「来日90日のセーフティネット」</strong>を作る。入管庁FRESCや多言語相談、母国語クリニックを元気なうちに登録し、閉じた生活圏の外に居場所を一つ持ちます。<br />
+          2つ目、<strong>データに基づく早期キャリア設計</strong>。語校のうちから大学・専門の要件や中小企業中心の現実を知り、バイト<ruby>偏重<rt>へんちょう</rt></ruby>を防いで日本語力に投資します。<br />
+          3つ目、<strong>ピア・サポートと<ruby>境界線<rt>きょうかいせん</rt></ruby></strong>。仲間の欠席に「大丈夫？」と声をかけ合い、闇バイトを断る<ruby>自律<rt>じりつ</rt></ruby>で、99.7％の<ruby>誠実<rt>せいじつ</rt></ruby>な留学生の信頼を自ら守ります。
         </p>
       </div>
     </article>
 
     <!-- SLIDE 12 -->
-    <article class="slide-block">
+    <article class="slide-block" data-idx="12">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="slide-tag" href="./index.html#s12" target="_blank">SLIDE 12</a>
+          <h2 class="slide-heading">Part 2-B：日本語学校に求められる3つの変革</h2>
+        </div>
+        <span class="time-tag">08:10 – 09:05（55秒）</span>
+      </div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 12（3つの制度変革）</div>
+
+      <div class="speech-turn" data-who="fan">
+        <div class="who-label">● ファン（08:10 – 09:05）</div>
+        <p class="speech-text">
+          次に、文部科学省の<strong>「<ruby>認定日本語教育機関<rt>にんていにほんごきょういくきかん</rt></ruby>」</strong>制度と連動した、語学学校の3つの<ruby>変革<rt>へんかく</rt></ruby>です。<br />
+          1つ目、<strong>「出席率管理」から「心の見守り」へ</strong>。生活指導担当者を<ruby>実質化<rt>じっしつか</rt></ruby>し、来日3か月以内の全員面談と母国語オンライン相談を導入。欠席を心のSOSとして早期に拾います。<br />
+          2つ目、<strong>「<ruby>排除<rt>はいじょ</rt></ruby>」ではなく「医療の<ruby>継続接続<rt>けいぞくせつぞく</rt></ruby>」</strong>。<ruby>既往歴<rt>きおうれき</rt></ruby>や<ruby>服薬<rt>ふくやく</rt></ruby>を隠させず、秘密<ruby>厳守<rt>げんしゅ</rt></ruby>で来日直後から日本の多言語医療へつなぎます。<br />
+          3つ目、<strong>「閉じた生活圏」を破る地域・大学連携</strong>。日本人学生との定期交流と奨学金・企業見学会を標準化し、語校を日本社会への安全な<ruby>玄関<rt>げんかん</rt></ruby>へ進化させます。
+        </p>
+      </div>
+    </article>
+
+    <!-- SLIDE 13 -->
+    <article class="slide-block" data-idx="13">
+      <div class="slide-block-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a class="slide-tag" href="./index.html#s13" target="_blank">SLIDE 13</a>
           <h2 class="slide-heading">クロージング・マニフェスト</h2>
         </div>
-        <span class="time-tag">09:10 – 09:45（35秒）</span>
+        <span class="time-tag">09:05 – 09:45（40秒）</span>
       </div>
-      <div class="cue">▶ Slide 12 へ切替（二人とも正面を見て力強くゆっくり）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 13（二人とも正面を見て力強く）</div>
 
       <div class="speech-turn" data-who="chin">
-        <div class="who-label">● チン（09:10 – 09:27）</div>
+        <div class="who-label">● チン（09:05 – 09:24）</div>
         <p class="speech-text">
           一つの<ruby>悲劇<rt>ひげき</rt></ruby>は重く、決して忘れません。だからこそ事実から逃げず、日本で必死に学ぶ13万人の中国留学生と、40万人の仲間のリアルを伝え続けます。
         </p>
       </div>
 
       <div class="speech-turn" data-who="fan">
-        <div class="who-label">● ファン（09:27 – 09:45）</div>
+        <div class="who-label">● ファン（09:24 – 09:45）</div>
         <p class="speech-text">
           データが示したのは<ruby>恐怖<rt>きょうふ</rt></ruby>ではなく、「経済」と「心の孤立」という解決できる課題でした。<span class="stage-dir">（間：1.5秒）</span><br />
           <strong>一つの悲劇で、40万人の未来を閉じない。偏見ではなく、データと行動で。</strong>留学生の挑戦と日本社会の安心を、ともにつくります。
@@ -519,28 +600,95 @@
       </div>
     </article>
 
-    <!-- SLIDE 13 -->
-    <article class="slide-block">
+    <!-- SLIDE 14 -->
+    <article class="slide-block" data-idx="14">
       <div class="slide-block-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <a class="slide-tag" href="./index.html#s13" target="_blank">SLIDE 13</a>
+          <a class="slide-tag" href="./index.html#s14" target="_blank">SLIDE 14</a>
           <h2 class="slide-heading">出典一覧・謝辞＆Q&amp;A</h2>
         </div>
         <span class="time-tag">09:45 – 10:00（15秒）</span>
       </div>
-      <div class="cue">▶ Slide 13 へ切替（全16一次資料リンクを表示したまま質疑応答へ）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 14（全22一次資料リンク表示のまま質疑応答へ）</div>
 
       <div class="speech-turn" data-who="both">
         <div class="who-label">● チン＆ファン（09:45 – 10:00）</div>
         <p class="speech-text">
-          <strong>【チン】</strong>すべての公的統計と一次資料は、この画面からタップして原本をご確認いただけます。<br />
+          <strong>【チン】</strong>すべての公的統計と報道・論文は、こちらの画面からタップして原本をご確認いただけます。<br />
           <strong>【二人で】</strong>ご<ruby>清聴<rt>せいちょう</rt></ruby>ありがとうございました。ご質問をお願いいたします。<span class="stage-dir">（深く一礼）</span>
         </p>
       </div>
     </article>
   </main>
 
+  <!-- Sticky Mobile Bottom Prev / Next Bar -->
+  <nav class="mobile-nav" aria-label="スライド台本切替">
+    <button type="button" class="nav-big-btn" id="scriptPrevBtn" style="white-space:nowrap;">← 前の頁</button>
+    <select class="nav-select" id="scriptSelect" aria-label="スライド選択"></select>
+    <button type="button" class="nav-big-btn nav-big-btn--next" id="scriptNextBtn" style="white-space:nowrap;">次の頁 →</button>
+  </nav>
+
   <script>
+    const blocks = Array.from(document.querySelectorAll(".slide-block"));
+    const prevBtn = document.getElementById("scriptPrevBtn");
+    const nextBtn = document.getElementById("scriptNextBtn");
+    const selectEl = document.getElementById("scriptSelect");
+    const modeBtn = document.getElementById("modeToggle");
+    let current = 0;
+
+    // Populate slide jump selector
+    blocks.forEach((b, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = `${String(i + 1).padStart(2, "0")} / ${blocks.length}`;
+      selectEl.appendChild(opt);
+    });
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(blocks.length - 1, idx));
+      blocks.forEach((b, i) => b.classList.toggle("is-current", i === current));
+      selectEl.value = String(current);
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === blocks.length - 1;
+
+      if (document.body.classList.contains("single-mode")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        blocks[current].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (history.replaceState) {
+        history.replaceState(null, "", `#s${current + 1}`);
+      }
+    }
+
+    prevBtn.addEventListener("click", () => showSlide(current - 1));
+    nextBtn.addEventListener("click", () => showSlide(current + 1));
+    selectEl.addEventListener("change", () => showSlide(Number(selectEl.value)));
+
+    // Single-slide vs All-slides toggle
+    modeBtn.addEventListener("click", () => {
+      const isSingle = document.body.classList.toggle("single-mode");
+      modeBtn.textContent = isSingle ? "1枚ずつ表示" : "全ページ表示";
+      modeBtn.classList.toggle("is-active", isSingle);
+      showSlide(current);
+    });
+
+    // Swipe left/right on phone to switch slides in single-mode
+    let sx = 0, sy = 0;
+    document.getElementById("scriptWrap").addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, { passive: true });
+    document.getElementById("scriptWrap").addEventListener("touchend", (e) => {
+      if (!document.body.classList.contains("single-mode") || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) showSlide(current + 1);
+        else showSlide(current - 1);
+      }
+    }, { passive: true });
+
+    // Presenter filter
     document.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("is-active"));
@@ -551,6 +699,7 @@
       });
     });
 
+    // Ruby toggle
     const rubyBtn = document.getElementById("rubyToggle");
     rubyBtn.addEventListener("click", () => {
       const hidden = document.body.classList.toggle("hide-ruby");
@@ -558,6 +707,7 @@
       rubyBtn.classList.toggle("is-active", !hidden);
     });
 
+    // Font size
     let fs = 18;
     document.getElementById("fsUp").addEventListener("click", () => {
       fs = Math.min(26, fs + 2);
@@ -568,6 +718,7 @@
       document.documentElement.style.setProperty("--fs", fs + "px");
     });
 
+    // Rehearsal stopwatch
     const tBtn = document.getElementById("timerBtn");
     let sec = 0, running = false, iv = null;
     const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -575,13 +726,10 @@
       running = !running;
       tBtn.classList.toggle("is-active", running);
       if (running) {
-        iv = setInterval(() => {
-          sec++;
-          tBtn.textContent = `⏸ ${fmt(sec)} / 10:00`;
-        }, 1000);
+        iv = setInterval(() => { sec++; tBtn.textContent = `⏸ ${fmt(sec)}`; }, 1000);
       } else {
         clearInterval(iv);
-        tBtn.textContent = `⏱ ${fmt(sec)} / 10:00`;
+        tBtn.textContent = `⏱ ${fmt(sec)}`;
       }
     });
     tBtn.addEventListener("dblclick", (e) => {
@@ -590,8 +738,18 @@
       clearInterval(iv);
       sec = 0;
       tBtn.classList.remove("is-active");
-      tBtn.textContent = "⏱ 00:00 / 10:00";
+      tBtn.textContent = "⏱ 00:00";
     });
+
+    // Keyboard support
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") showSlide(current + 1);
+      if (e.key === "ArrowLeft") showSlide(current - 1);
+    });
+
+    // Init from hash
+    const m = window.location.hash.match(/s(\d+)/i);
+    showSlide(m ? Number(m[1]) - 1 : 0);
   </script>
 </body>
 </html>

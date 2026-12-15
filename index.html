@@ -24,37 +24,33 @@
     <div class="ambient-orb ambient-orb--2"></div>
   </div>
 
-  <!-- Persistent Top HUD -->
+  <!-- Minimal Top HUD (Title + Chapter + Fullscreen Only) -->
   <header class="top-hud">
     <div class="hud-brand">
       <span class="hud-dot" aria-hidden="true"></span>
       <span class="hud-title-mini">数字の裏にある、40万人のリアル</span>
-      <span class="hud-chapter-pill" id="hudChapter">INTRO</span>
+      <span class="hud-chapter-pill" id="hudChapter">OPENING</span>
     </div>
 
     <div class="hud-right">
-      <div class="presenter-badge" id="hudSpeaker" data-speaker="both">発表：チン × ファン</div>
-      <button type="button" class="hud-btn hud-timer" id="timerBtn" title="10分タイマー開始／一時停止（ダブルクリックでリセット）">⏱ 10:00</button>
-      <button type="button" class="hud-btn" id="overviewBtn" title="全スライド一覧（G）">目次</button>
-      <a class="hud-btn" href="./script.html" target="_blank" rel="noopener noreferrer" title="発表者用・ルビ付き10分台本を開く">台本 ↗</a>
       <button type="button" class="hud-btn" id="fullscreenBtn" title="全画面表示（F）">⛶ 全画面</button>
     </div>
   </header>
 
-  <!-- Main 13-Slide Presentation Deck -->
+  <!-- Subtle Left / Right Tap Feedback Indicators -->
+  <div class="tap-feedback tap-feedback--left" id="tapFeedbackLeft" aria-hidden="true">‹</div>
+  <div class="tap-feedback tap-feedback--right" id="tapFeedbackRight" aria-hidden="true">›</div>
+
+  <!-- Main 14-Slide Presentation Deck (Tap Left = Prev, Tap Right = Next) -->
   <main class="deck" id="deck" aria-live="polite">
 
     <!-- ====================================================================
-         SLIDE 01 : COVER & STAGE HOOK (00:00 - 00:35 | チン → ファン)
+         SLIDE 01 : COVER & STAGE HOOK
          ==================================================================== -->
     <section class="slide is-active"
       data-slide="1"
       data-chapter="intro"
       data-chapter-label="OPENING"
-      data-speaker="both"
-      data-speaker-label="発表：チン → ファン"
-      data-title="数字の裏にある、40万人のリアル"
-      data-time="00:00–00:35"
       data-sources='[
         {"label":"読売新聞（事件経緯）","url":"https://www.yomiuri.co.jp/national/incident/20261202-GYT1T00269/"},
         {"label":"JASSO 2025年度在籍状況調査","url":"https://www.studyinjapan.go.jp/ja/statistics/enrollment/data/2605291000.html"}
@@ -76,27 +72,18 @@
               <button type="button" class="btn-primary-hero" id="startDeckBtn">
                 全画面で発表を始める <span>→</span>
               </button>
-              <button type="button" class="btn-secondary-hero" id="nextFromCoverBtn">
-                そのまま次へ進む
-              </button>
             </div>
           </div>
 
           <aside class="cover-meta-card reveal d4">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
               <span class="tag-pill tag-pill--navy">成果発表会プレゼンテーション</span>
-              <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-muted);font-weight:700;">10 MIN · 13 SLIDES</span>
+              <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-muted);font-weight:700;">2026.12</span>
             </div>
 
-            <div class="presenter-row">
-              <div class="presenter-chip-card" style="border-left:4px solid var(--accent-navy);">
-                <strong style="color:var(--accent-navy);">チン</strong>
-                <span>中国人留学生データ<br />留学生の行動提言</span>
-              </div>
-              <div class="presenter-chip-card" style="border-left:4px solid var(--accent-emerald);">
-                <strong style="color:var(--accent-emerald);">ファン</strong>
-                <span>全体留学生・犯罪率<br />心理調査・語校改革</span>
-              </div>
+            <div class="cover-author-box">
+              <span class="cover-author-label">発表者</span>
+              <strong class="cover-author-names">チン ／ ファン</strong>
             </div>
 
             <div class="cover-stat-trio">
@@ -105,7 +92,7 @@
                 <span>在日留学生数</span>
               </div>
               <div class="cover-stat-mini">
-                <strong>17件</strong>
+                <strong>22件</strong>
                 <span>一次公的出典</span>
               </div>
               <div class="cover-stat-mini">
@@ -123,21 +110,17 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 02 : INCIDENT TIMELINE & STANCE (00:35 - 01:20 | チン)
+         SLIDE 02 : INCIDENT TIMELINE + REAL PRESS PHOTO
          ==================================================================== -->
     <section class="slide"
       data-slide="2"
       data-chapter="intro"
       data-chapter-label="CASE & FRAMEWORK"
-      data-speaker="chin"
-      data-speaker-label="担当：チン"
-      data-title="馬喰町駅事件の事実と、本日の分析軸"
-      data-time="00:35–01:20"
       data-sources='[
         {"label":"読売新聞（12/2 事件詳細）","url":"https://www.yomiuri.co.jp/national/incident/20261202-GYT1T00269/"},
         {"label":"読売新聞（12/14 鑑定留置）","url":"https://www.yomiuri.co.jp/national/incident/20261214-GYT1T00343/"},
         {"label":"FNN（12/14 報道）","url":"https://www.fnn.jp/articles/-/1171385"},
-        {"label":"nippon.com（背景報道）","url":"https://www.nippon.com/ja/articles/-/58522"}
+        {"label":"東洋経済オンライン（12月特集）","url":"https://toyokeizai.net/articles/-/967234"}
       ]'>
       <div class="slide-inner">
         <div class="slide-header reveal d1">
@@ -145,35 +128,44 @@
           <h2 class="slide-title">まず事実を直視する――<span class="accent-crimson">馬喰町駅事件</span>の経緯</h2>
         </div>
 
-        <div class="timeline-wrap">
-          <div class="timeline-track"><div class="timeline-track-fill"></div></div>
+        <div class="grid-2-photo">
+          <div class="v-timeline">
+            <article class="v-timeline-item reveal d2">
+              <div class="card">
+                <span class="timeline-date">2026年 10月</span>
+                <div class="kpi-label">来日・都内日本語学校へ入学</div>
+                <p class="card-desc">中国籍の20歳男性が留学目的で来日。過去に母国で精神科通院歴があり、向精神薬を所持していたと報じられている。</p>
+              </div>
+            </article>
 
-          <article class="timeline-node reveal d2">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <span class="timeline-date">2026年 10月</span>
-              <div class="kpi-label">来日・都内日本語学校へ入学</div>
-              <p class="card-desc">中国籍の20歳男性が留学目的で来日。過去に母国で精神科通院歴があり、向精神薬を所持していたと報じられている。</p>
-            </div>
-          </article>
+            <article class="v-timeline-item v-timeline-item--alert reveal d3">
+              <div class="card card--tint-crimson">
+                <span class="timeline-date">2026年 11月30日 18:40頃</span>
+                <div class="kpi-label" style="color:var(--accent-crimson);">JR総武快速線・馬喰町駅で凶行</div>
+                <p class="card-desc">母親との電話決裂後、ホームドア未設置の駅で面識のない19歳女子大生を線路へ突き落とし殺害。現行犯逮捕・殺人容疑で送検。</p>
+              </div>
+            </article>
 
-          <article class="timeline-node timeline-node--alert reveal d3">
-            <div class="timeline-dot"></div>
-            <div class="card card--tint-crimson">
-              <span class="timeline-date">2026年 11月30日 18:40頃</span>
-              <div class="kpi-label" style="color:var(--accent-crimson);">JR総武快速線・馬喰町駅で凶行</div>
-              <p class="card-desc">母親との電話決裂後、ホームドア未設置の駅で面識のない19歳女子大生を線路へ突き落とし殺害。現行犯逮捕・殺人容疑で送検。</p>
-            </div>
-          </article>
+            <article class="v-timeline-item reveal d4">
+              <div class="card">
+                <span class="timeline-date">2026年 12月14日</span>
+                <div class="kpi-label">東京地検が鑑定留置を開始</div>
+                <p class="card-desc">刑事責任能力を慎重に調べるため2027年3月15日まで鑑定留置。一方、SNSでは留学生全体への排他論や不安が拡大した。</p>
+              </div>
+            </article>
+          </div>
 
-          <article class="timeline-node reveal d4">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <span class="timeline-date">2026年 12月14日</span>
-              <div class="kpi-label">東京地検が鑑定留置を開始</div>
-              <p class="card-desc">刑事責任能力を慎重に調べるため2027年3月15日まで鑑定留置。一方、SNSでは留学生全体への排他論や不安が拡大した。</p>
+          <figure class="press-figure reveal d3">
+            <div class="press-figure-media">
+              <img src="./assets/news-bakurocho.jpg" alt="JR馬喰町駅入口と献花の様子" />
+              <div class="press-figure-scrim"></div>
+              <span class="press-badge">PRESS PHOTO · 2026.12</span>
+              <figcaption class="press-caption">
+                <strong>JR馬喰町駅入口に手向けられた献花</strong>
+                <a href="https://toyokeizai.net/articles/-/967234" target="_blank" rel="noopener noreferrer">出典：東洋経済オンライン（記事を開く） ↗</a>
+              </figcaption>
             </div>
-          </article>
+          </figure>
         </div>
 
         <div class="grid-2 reveal d5">
@@ -188,19 +180,16 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 03 : CHINA STUDENTS OVERVIEW (01:20 - 02:05 | チン)
+         SLIDE 03 : CHINA STUDENTS OVERVIEW + TAKADANOBABA STREET PHOTO
          ==================================================================== -->
     <section class="slide"
       data-slide="3"
       data-chapter="china"
       data-chapter-label="PART 1-A · 中国人留学生データ"
-      data-speaker="chin"
-      data-speaker-label="担当：チン（中国人留学生）"
-      data-title="過去最多40.8万人――中国人留学生の現在地"
-      data-time="01:20–02:05"
       data-sources='[
         {"label":"JASSO 2025年度在籍状況調査（2026年5月公表）","url":"https://www.studyinjapan.go.jp/ja/statistics/enrollment/data/2605291000.html"},
-        {"label":"公式PDF（data2025z.pdf）","url":"https://www.studyinjapan.go.jp/ja/_mt/2026/05/data2025z.pdf"}
+        {"label":"公式PDF（data2025z.pdf）","url":"https://www.studyinjapan.go.jp/ja/_mt/2026/05/data2025z.pdf"},
+        {"label":"JBpress（高田馬場取材）","url":"https://jbpress.ismedia.jp/articles/-/82742"}
       ]'>
       <div class="slide-inner">
         <div class="slide-header reveal d1">
@@ -209,7 +198,7 @@
         </div>
 
         <div class="grid-2-asym">
-          <div style="display:flex;flex-direction:column;gap:clamp(12px,1.6vh,20px);min-width:0;">
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px);min-width:0;">
             <div class="card card--tint-navy reveal d2">
               <span class="tag-pill tag-pill--navy">JASSO 2025年5月1日現在（過去最多）</span>
               <div class="kpi-num kpi-num--xl" style="color:var(--accent-navy);">
@@ -221,13 +210,25 @@
             <div class="card reveal d3">
               <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
                 <span class="tag-pill">出身国・地域別 第1位</span>
-                <span style="font-family:var(--font-num);font-weight:800;color:var(--accent-navy);font-size:1.15rem;">全体の 32.1%</span>
+                <span style="font-family:var(--font-num);font-weight:800;color:var(--accent-navy);font-size:1.1rem;">全体の 32.1%</span>
               </div>
               <div class="kpi-num kpi-num--lg">
                 <span data-count="131097">131,097</span><span class="kpi-unit">人</span>
               </div>
               <div class="kpi-label">中国人留学生総数（前年比 +6.2% / +7,612人）</div>
             </div>
+
+            <figure class="press-figure press-figure--strip reveal d4">
+              <div class="press-figure-media">
+                <img src="./assets/news-takadanobaba.jpg" alt="日本語学校や中国人向け進学塾が立ち並ぶ東京・高田馬場" />
+                <div class="press-figure-scrim"></div>
+                <span class="press-badge">TOKYO · TAKADANOBABA</span>
+                <figcaption class="press-caption">
+                  <strong>語学学校と進学塾が集中する東京・高田馬場</strong>
+                  <a href="https://jbpress.ismedia.jp/articles/-/82742" target="_blank" rel="noopener noreferrer">出典：JBpress ↗</a>
+                </figcaption>
+              </div>
+            </figure>
           </div>
 
           <div class="card reveal d4" style="justify-content:space-between;">
@@ -274,16 +275,12 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 04 : ADVANCEMENT & EMPLOYMENT RATES (02:05 - 02:55 | チン)
+         SLIDE 04 : ADVANCEMENT & EMPLOYMENT RATES
          ==================================================================== -->
     <section class="slide"
       data-slide="4"
       data-chapter="china"
       data-chapter-label="PART 1-A · 進学率・就職率"
-      data-speaker="chin"
-      data-speaker-label="担当：チン（中国人留学生）"
-      data-title="進学率と就職率――「語校」と「大学」の分かれ道"
-      data-time="02:05–02:55"
       data-sources='[
         {"label":"JASSO 2024年度進路状況調査（2026年5月公表）","url":"https://www.studyinjapan.go.jp/ja/statistics/career-and-degrees/data/2605291100.html"},
         {"label":"出入国在留管理庁 令和7年留学生就職状況（2026年11月公表）","url":"https://www.moj.go.jp/isa/applications/resources/10_00013.html"}
@@ -360,16 +357,12 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 05 : 3 WALLS OF WORKING IN JAPAN (02:55 - 03:45 | チン)
+         SLIDE 05 : 3 WALLS OF WORKING IN JAPAN
          ==================================================================== -->
     <section class="slide"
       data-slide="5"
       data-chapter="china"
       data-chapter-label="PART 1-A · 就職の壁"
-      data-speaker="chin"
-      data-speaker-label="担当：チン（中国人留学生）"
-      data-title="「日本で働きたい」――理想と現実の3つの壁"
-      data-time="02:55–03:45"
       data-sources='[
         {"label":"JASSO 2024年度進路状況調査","url":"https://www.studyinjapan.go.jp/ja/statistics/career-and-degrees/data/2605291100.html"},
         {"label":"出入国在留管理庁 令和7年就職状況","url":"https://www.moj.go.jp/isa/applications/resources/10_00013.html"},
@@ -443,22 +436,18 @@
         </div>
 
         <div class="takeaway-strip reveal d5">
-          <span>→ ここで視点を全体へ（ファンへ交代）：では社会が最も懸念する「留学生の犯罪率と生活のリアル」はどうか？</span>
+          <span>→ ここで視点を40万人全体へ：社会が最も懸念する「留学生の犯罪率と生活のリアル」はどうか？</span>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 06 : INTERACTIVE CRIME RATE AGE-TRAP REVERSAL (03:45 - 04:50 | ファン)
+         SLIDE 06 : INTERACTIVE CRIME RATE AGE-TRAP REVERSAL
          ==================================================================== -->
     <section class="slide"
       data-slide="6"
       data-chapter="crime"
       data-chapter-label="PART 1-B · 犯罪率の真実（核心）"
-      data-speaker="fan"
-      data-speaker-label="担当：ファン（全体留学生）"
-      data-title="衝撃のデータ：留学生の犯罪率は本当に高いのか？"
-      data-time="03:45–04:50"
       data-max-phase="3"
       data-sources='[
         {"label":"法務省 令和7年版犯罪白書（年齢層別人口比）","url":"https://hakusyo1.moj.go.jp/jp/72/nfm/n72_2_4_8_1_0.html"},
@@ -481,7 +470,6 @@
         </div>
 
         <div class="crime-stage">
-          <!-- Left: Dynamic Bar Chart (Phase 1 & 2) / 10-Year Trend (Phase 3) -->
           <div class="card" id="crimeChartCard" style="justify-content:space-between;">
             <div id="crimeBarsPanel">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
@@ -521,7 +509,6 @@
               </div>
             </div>
 
-            <!-- Phase 3 Panel: 10-Year Trend SVG -->
             <div id="crimeTrendPanel" style="display:none;flex-direction:column;gap:12px;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                 <div class="kpi-label">10年間の推移（2016年 → 2025年）：留学生は1.7倍増、検挙人員は減少</div>
@@ -529,30 +516,24 @@
               </div>
 
               <svg class="trend-svg" id="crimeTrendSvg" viewBox="0 0 640 240" role="img" aria-label="留学刑法犯検挙人員の10年推移：2016年1506人から2025年1077人へ28.5%減少">
-                <!-- Grid lines -->
                 <line x1="52" y1="30" x2="610" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4" />
                 <line x1="52" y1="85" x2="610" y2="85" stroke="#e2e8f0" stroke-dasharray="4 4" />
                 <line x1="52" y1="140" x2="610" y2="140" stroke="#e2e8f0" stroke-dasharray="4 4" />
                 <line x1="52" y1="195" x2="610" y2="195" stroke="#cbd5e1" stroke-width="1.5" />
-                <!-- Y labels -->
                 <text x="44" y="34" text-anchor="end" font-size="11" fill="#64748b" font-family="DM Mono">1,600</text>
                 <text x="44" y="89" text-anchor="end" font-size="11" fill="#64748b" font-family="DM Mono">1,000</text>
                 <text x="44" y="144" text-anchor="end" font-size="11" fill="#64748b" font-family="DM Mono">500</text>
                 <text x="44" y="199" text-anchor="end" font-size="11" fill="#64748b" font-family="DM Mono">0</text>
-                <!-- X labels H28..R7 -->
                 <g font-size="11" fill="#64748b" font-family="DM Mono" text-anchor="middle">
                   <text x="68" y="218">2016</text><text x="126" y="218">2017</text><text x="184" y="218">2018</text>
                   <text x="242" y="218">2019</text><text x="300" y="218">2020</text><text x="358" y="218">2021</text>
                   <text x="416" y="218">2022</text><text x="474" y="218">2023</text><text x="532" y="218">2024</text>
                   <text x="590" y="218">2025</text>
                 </g>
-                <!-- Total student arrests line: 1506,1403,1248,1097,952,807,627,745,874,1077 -->
                 <path class="trend-path" fill="none" stroke="#1b3b6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
                   d="M68,40 L126,51 L184,67 L242,82 L300,97 L358,112 L416,130 L474,118 L532,105 L590,84" />
-                <!-- China student arrests line: 356,334,255,309,299,228,230,230,227,270 -->
                 <path class="trend-path" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
                   d="M68,158 L126,161 L184,169 L242,163 L300,164 L358,172 L416,171 L474,171 L532,172 L590,167" />
-                <!-- Key endpoints -->
                 <circle cx="68" cy="40" r="5" fill="#1b3b6f" />
                 <text x="76" y="28" font-size="12" font-weight="800" fill="#1b3b6f">全留学 1,506人</text>
                 <circle cx="590" cy="84" r="6" fill="#c82828" />
@@ -576,7 +557,6 @@
             </div>
           </div>
 
-          <!-- Right: Narrative Insight Box that morphs per phase -->
           <div class="card card--tint-navy" id="crimeInsightCard" style="justify-content:space-between;">
             <div style="display:flex;flex-direction:column;gap:14px;">
               <div class="crime-stamp crime-stamp--trap" id="crimeStamp">⚠ 表面比較の錯覚</div>
@@ -585,7 +565,7 @@
               </h3>
               <p id="crimeInsightBody" class="card-desc" style="font-size:clamp(0.88rem,1.06vw,1.08rem);">
                 日本全体の人口比（172.8）と全留学生（208.1）だけを並べると、一見留学生が高く見えます。<br /><br />
-                しかし日本総人口には<strong>犯罪率の極めて低い65歳以上が約3割</strong>含まれます。<strong>「ステップ2」をタップ</strong>して同世代で比べてください。
+                しかし日本総人口には<strong>犯罪率の極めて低い65歳以上が約3割</strong>含まれます。<strong>「ステップ2」</strong>で同世代と並べてみましょう。
               </p>
             </div>
 
@@ -604,19 +584,15 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 07 : ECONOMIC LIMITS & LANGUAGE SCHOOL GAP (04:50 - 05:40 | ファン)
+         SLIDE 07 : ECONOMIC LIMITS + MINIMUM WAGE REFERENCE
          ==================================================================== -->
     <section class="slide"
       data-slide="7"
       data-chapter="crime"
       data-chapter-label="PART 1-B · 経済の限界"
-      data-speaker="fan"
-      data-speaker-label="担当：ファン（全体留学生）"
-      data-title="目を背けてはいけない「経済の限界」と語校ギャップ"
-      data-time="04:50–05:40"
       data-sources='[
-        {"label":"JASSO 令和5年度私費外国人留学生生活実態調査（2026年9月改訂）","url":"https://www.studyinjapan.go.jp/ja/statistics/daily-life/data/2410311100.html"},
-        {"label":"公式PDF（re_Seikatsu2023zittai.pdf）","url":"https://www.studyinjapan.go.jp/ja/_mt/2026/09/re_Seikatsu2023zittai.pdf"}
+        {"label":"JASSO 令和5年度私費留学生生活実態調査","url":"https://www.studyinjapan.go.jp/ja/statistics/daily-life/data/2410311100.html"},
+        {"label":"厚生労働省 地域別最低賃金一覧（令和5年度）","url":"https://saiteichingin.mhlw.go.jp/table/page_list_past.html"}
       ]'>
       <div class="slide-inner">
         <div class="slide-header reveal d1">
@@ -668,29 +644,118 @@
           </article>
 
           <article class="card card--tint-amber reveal d5">
-            <span class="tag-pill tag-pill--amber">構造的リスクの連鎖</span>
+            <span class="tag-pill tag-pill--amber">構造的リスクの連鎖（2023年度調査）</span>
             <div class="kpi-num kpi-num--md" style="color:var(--ink-primary);">50.2<span class="kpi-unit">% が時給1,000〜1,200円未満</span></div>
-            <p class="card-desc">約7割が飲食（39.2%）・コンビニ販売（28.4%）などの軽労働。<strong>「学費＋生活費＋低い時給」</strong>の切迫が、SNSの違法バイトや窃盗（留学刑法犯の37.5%）への入り口となり得る。</p>
+            <div class="min-wage-box">
+              <span>参考｜調査当時（令和5年度）最低賃金：<strong>全国平均 1,004円 ／ 東京 1,113円</strong>（厚労省）</span>
+            </div>
+            <p class="card-desc">約7割が飲食（39.2%）・コンビニ販売（28.4%）などの軽労働。<strong>ほぼ最低賃金水準</strong>での過密就労が、違法バイトや窃盗リスクを生む。</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 08 : THE MOST DANGEROUS BLIND SPOT (05:40 - 06:25 | ファン)
+         SLIDE 08 (NEW!) : CLOSED LIVING CIRCLE — CHINA STUDENTS MICROCOSM
          ==================================================================== -->
     <section class="slide"
       data-slide="8"
       data-chapter="mental"
+      data-chapter-label="PART 1-B · 縮図：閉じた生活圏"
+      data-sources='[
+        {"label":"FNN（高田馬場・中国人進学塾取材）","url":"https://www.fnn.jp/articles/-/834276"},
+        {"label":"東洋経済オンライン（高田馬場の中国化）","url":"https://toyokeizai.net/articles/-/891462"},
+        {"label":"ダイヤモンド・オンライン（留学生の孤独）","url":"https://diamond.jp/articles/-/300568"},
+        {"label":"nippon.com（留学生の生活実態）","url":"https://www.nippon.com/ja/articles/-/6949"}
+      ]'>
+      <div class="slide-inner">
+        <div class="slide-header reveal d1">
+          <div class="eyebrow eyebrow--crimson"><span class="eyebrow-line"></span>PART 1-B · MICROCOSM OF ISOLATION</div>
+          <h2 class="slide-title">縮図で見る現実――<span class="accent-crimson">「語校・私塾・寮・バイト」</span>の閉じた生活圏</h2>
+        </div>
+
+        <div class="grid-2-photo">
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.3vh,16px);min-width:0;justify-content:space-between;">
+            <div class="loop-grid">
+              <article class="loop-node reveal d2">
+                <div class="loop-node-head">
+                  <h3>① 語学学校</h3>
+                  <span class="loop-step">午前</span>
+                </div>
+                <p class="card-desc">在留資格の拠点だが、同国人比率が高く授業外の会話も母国語中心になりがち。</p>
+              </article>
+
+              <article class="loop-node reveal d3">
+                <div class="loop-node-head">
+                  <h3>② 中華系「私塾」</h3>
+                  <span class="loop-step">午後</span>
+                </div>
+                <p class="card-desc">高田馬場等に集中。中国語だけでEJU・大学受験対策が完結するダブルスクール構造。</p>
+              </article>
+
+              <article class="loop-node reveal d4">
+                <div class="loop-node-head">
+                  <h3>③ 寮・ワンルーム</h3>
+                  <span class="loop-step">帰宅後</span>
+                </div>
+                <p class="card-desc">都市部の単身ワンルームはドアを閉めれば密室。不調に陥っても周囲が気づきにくい。</p>
+              </article>
+
+              <article class="loop-node reveal d5">
+                <div class="loop-node-head">
+                  <h3>④ 同郷バイト＆SNS</h3>
+                  <span class="loop-step">生活全般</span>
+                </div>
+                <p class="card-desc">不動産・仕事・相談すべてWeChatや小紅書で完結。日本社会と接点を持たずに暮らせる。</p>
+              </article>
+            </div>
+
+            <div class="quote-callout reveal d5">
+              <blockquote>「一日のうちで使う日本語は、コンビニの『大丈夫です』だけです」</blockquote>
+              <cite>―― 日本語学校関係者の証言（ダイヤモンド・オンライン取材：『「友達ができず孤独で不安」外国人留学生が日本社会に溶け込みづらいワケ』）</cite>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.3vh,16px);min-width:0;max-height:clamp(420px,56vh,570px);">
+            <figure class="press-figure reveal d3" style="flex:1 1 50%;">
+              <div class="press-figure-media">
+                <img src="./assets/news-juku.jpg" alt="高田馬場の留学生向け中国語進学塾の看板" />
+                <div class="press-figure-scrim"></div>
+                <span class="press-badge">FNN NEWS PHOTO</span>
+                <figcaption class="press-caption">
+                  <strong>WeChat・QQで募集する高田馬場の中国人向け私塾</strong>
+                  <a href="https://www.fnn.jp/articles/-/834276" target="_blank" rel="noopener noreferrer">出典：FNNプライムオンライン ↗</a>
+                </figcaption>
+              </div>
+            </figure>
+
+            <figure class="press-figure reveal d4" style="flex:1 1 48%;">
+              <div class="press-figure-media">
+                <img src="./assets/news-shinokubo.jpg" alt="都内で生活する外国人留学生の街頭風景" />
+                <div class="press-figure-scrim"></div>
+                <span class="press-badge">NIPPON.COM PHOTO</span>
+                <figcaption class="press-caption">
+                  <strong>同国コミュニティ内で完結しやすい都内の留学生生活圏</strong>
+                  <a href="https://www.nippon.com/ja/articles/-/6949" target="_blank" rel="noopener noreferrer">出典：nippon.com ↗</a>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 09 : THE MOST DANGEROUS BLIND SPOT + LONELINESS PHOTO
+         ==================================================================== -->
+    <section class="slide"
+      data-slide="9"
+      data-chapter="mental"
       data-chapter-label="PART 1-B · 最危険の死角"
-      data-speaker="fan"
-      data-speaker-label="担当：ファン（全体留学生）"
-      data-title="最も危険な死角――「来日初期 × 語校 × 孤立」"
-      data-time="05:40–06:25"
       data-sources='[
         {"label":"JASSO 私費留学生生活実態調査（第4-8表・第11-1表）","url":"https://www.studyinjapan.go.jp/ja/statistics/daily-life/data/2410311100.html"},
-        {"label":"nippon.com（馬喰町事件背景）","url":"https://www.nippon.com/ja/articles/-/58522"},
-        {"label":"FNN（鑑定留置・供述）","url":"https://www.fnn.jp/articles/-/1171385"}
+        {"label":"ダイヤモンド・オンライン（留学生の孤独）","url":"https://diamond.jp/articles/-/300568"},
+        {"label":"nippon.com（馬喰町事件背景）","url":"https://www.nippon.com/ja/articles/-/58522"}
       ]'>
       <div class="slide-inner">
         <div class="slide-header reveal d1">
@@ -698,46 +763,57 @@
           <h2 class="slide-title">最も危険な死角――<span class="accent-crimson">「語校 × 来日初期 × 孤立」</span></h2>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <article class="card card--tint-crimson reveal d2">
-            <span class="tag-pill tag-pill--crimson">孤立の「語校ギャップ」（JASSO 第4-8表）</span>
-            <div class="kpi-label">授業以外で日本人学生と「交流していない」割合</div>
-            <div class="bar-list" style="margin-top:6px;">
+            <span class="tag-pill tag-pill--crimson">孤立の「語校ギャップ」（JASSO）</span>
+            <div class="kpi-label">授業以外で日本人と「交流ゼロ」</div>
+            <div class="bar-list" style="margin-top:4px;">
               <div class="bar-row">
-                <div class="bar-meta"><span>大学（学部正規課程）</span><span class="bar-val" style="color:var(--accent-navy);">19.2%</span></div>
+                <div class="bar-meta"><span>大学（学部正規）</span><span class="bar-val" style="color:var(--accent-navy);">19.2%</span></div>
                 <div class="bar-track"><div class="bar-fill bar-fill--navy" data-bar-width="19.2"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-meta"><span style="color:var(--accent-crimson);">日本語教育機関（語校）</span><span class="bar-val" style="color:var(--accent-crimson);">37.7%（約2倍！）</span></div>
+                <div class="bar-meta"><span style="color:var(--accent-crimson);">日本語学校（語校）</span><span class="bar-val" style="color:var(--accent-crimson);">37.7%（約2倍）</span></div>
                 <div class="bar-track"><div class="bar-fill bar-fill--crimson" data-bar-width="37.7"></div></div>
               </div>
             </div>
-            <p class="card-desc">語校生の<strong>2.6人に1人以上</strong>が日常で日本人と交流ゼロ。在籍校への不満TOPも「日本人との交流機会（20.0%）」。</p>
+            <p class="card-desc">語校生の<strong>2.6人に1人以上</strong>が日常で日本人と交流ゼロ。学校への不満1位も交流不足（20.0%）。</p>
           </article>
 
           <article class="card reveal d3">
-            <span class="tag-pill tag-pill--amber">助けを求めず「我慢する」傾向の悪化（JASSO 第11-1表）</span>
-            <div class="kpi-label">病気・不調時に「病院も薬局も行かず我慢した」</div>
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0;">
-              <div style="padding:10px;border-radius:var(--radius-sm);background:var(--bg-canvas);text-align:center;">
-                <div style="font-size:0.74rem;color:var(--ink-muted);font-weight:700;">2019年</div>
-                <div class="kpi-num kpi-num--md" style="color:var(--ink-secondary);">6.9%</div>
+            <span class="tag-pill tag-pill--amber">「我慢する」傾向の悪化（JASSO）</span>
+            <div class="kpi-label">不調時に「病院も薬局も行かず我慢」</div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0;">
+              <div style="padding:8px 6px;border-radius:var(--radius-sm);background:var(--bg-canvas);text-align:center;">
+                <div style="font-size:0.7rem;color:var(--ink-muted);font-weight:700;">2019</div>
+                <div class="kpi-num kpi-num--md" style="color:var(--ink-secondary);font-size:clamp(1.15rem,1.8vw,1.9rem);">6.9%</div>
               </div>
-              <div style="padding:10px;border-radius:var(--radius-sm);background:var(--bg-tint-amber);text-align:center;">
-                <div style="font-size:0.74rem;color:var(--accent-amber);font-weight:700;">2021年</div>
-                <div class="kpi-num kpi-num--md" style="color:var(--accent-amber);">8.3%</div>
+              <div style="padding:8px 6px;border-radius:var(--radius-sm);background:var(--bg-tint-amber);text-align:center;">
+                <div style="font-size:0.7rem;color:var(--accent-amber);font-weight:700;">2021</div>
+                <div class="kpi-num kpi-num--md" style="color:var(--accent-amber);font-size:clamp(1.15rem,1.8vw,1.9rem);">8.3%</div>
               </div>
-              <div style="padding:10px;border-radius:var(--radius-sm);background:var(--bg-tint-crimson);text-align:center;border:1px solid rgba(200,40,40,0.22);">
-                <div style="font-size:0.74rem;color:var(--accent-crimson);font-weight:700;">2023年</div>
-                <div class="kpi-num kpi-num--md" style="color:var(--accent-crimson);">10.3%</div>
+              <div style="padding:8px 6px;border-radius:var(--radius-sm);background:var(--bg-tint-crimson);text-align:center;border:1px solid rgba(200,40,40,0.22);">
+                <div style="font-size:0.7rem;color:var(--accent-crimson);font-weight:700;">2023</div>
+                <div class="kpi-num kpi-num--md" style="color:var(--accent-crimson);font-size:clamp(1.15rem,1.8vw,1.9rem);">10.3%</div>
               </div>
             </div>
-            <p class="card-desc">年々上昇し<strong>10人に1人</strong>が受診せず我慢。学校の保健室・相談窓口の利用も<strong>わずか9.9%</strong>に留まる。</p>
+            <p class="card-desc">年々上昇し<strong>10人に1人</strong>が受診せず我慢。学校医務室の利用もわずか<strong>9.9%</strong>。</p>
           </article>
+
+          <figure class="press-figure reveal d4">
+            <div class="press-figure-media">
+              <img src="./assets/news-lonely.jpg" alt="都市の横断歩道に一人で立つ留学生のイメージ報道写真" />
+              <div class="press-figure-scrim"></div>
+              <span class="press-badge">DIAMOND ONLINE</span>
+              <figcaption class="press-caption">
+                <strong>「友達ができず孤独で不安」――見えない孤立</strong>
+                <a href="https://diamond.jp/articles/-/300568" target="_blank" rel="noopener noreferrer">出典：ダイヤモンド・オンライン ↗</a>
+              </figcaption>
+            </div>
+          </figure>
         </div>
 
-        <!-- Convergence Diagram tying directly to Bakurocho -->
-        <div class="converge-box reveal d4">
+        <div class="converge-box reveal d5">
           <div class="converge-pill">
             <strong>① 来日わずか2か月</strong>
             <span>2026年10月来日。言葉・医療・生活基盤が未定着な最脆弱期。</span>
@@ -745,7 +821,7 @@
           <div class="converge-op">×</div>
           <div class="converge-pill">
             <strong>② 日本語学校の死角</strong>
-            <span>孤立37.7%・奨学金13.2%。専門カウンセラー配置の薄さ。</span>
+            <span>閉鎖生活圏・孤立37.7%・奨学金13.2%。専門相談の薄さ。</span>
           </div>
           <div class="converge-op">×</div>
           <div class="converge-pill">
@@ -762,16 +838,12 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 09 : NEW! MENTAL HEALTH SURVEY DATA (06:25 - 07:20 | ファン)
+         SLIDE 10 : MENTAL HEALTH SURVEY DATA
          ==================================================================== -->
     <section class="slide"
-      data-slide="9"
+      data-slide="10"
       data-chapter="mental"
       data-chapter-label="PART 1-B · 留学生心理調査"
-      data-speaker="fan"
-      data-speaker-label="担当：ファン（心理・メンタル調査）"
-      data-title="心の声――留学生メンタルヘルス調査が示す現実"
-      data-time="06:25–07:20"
       data-sources='[
         {"label":"蘇・緑川(2024) CAMPUS HEALTH（NDLサーチ）","url":"https://ndlsearch.ndl.go.jp/books/R100000136-I1390025197280367872"},
         {"label":"長松奈美江（日本社会学会 全国調査PDF）","url":"https://jss-sociology.org/research/92/file/168.pdf"},
@@ -784,7 +856,6 @@
         </div>
 
         <div class="grid-3">
-          <!-- Column 1: Chinese Pre-University Students (Su & Midorikawa 2024) -->
           <article class="card card--tint-crimson reveal d2" style="justify-content:space-between;">
             <div style="display:flex;flex-direction:column;gap:10px;">
               <span class="tag-pill tag-pill--crimson">中国人留学生調査（2024年・n=240）</span>
@@ -808,7 +879,6 @@
             </div>
           </article>
 
-          <!-- Column 2: Foreign Residents National K6 Survey (Nagamatsu / JSS) -->
           <article class="card card--tint-amber reveal d3" style="justify-content:space-between;">
             <div style="display:flex;flex-direction:column;gap:10px;">
               <span class="tag-pill tag-pill--amber">全国調査 K6尺度（日本社会学会・n=1,122）</span>
@@ -831,7 +901,6 @@
             </div>
           </article>
 
-          <!-- Column 3: JAFSA Multicultural Mental Health (Ohashi / JAMH) -->
           <article class="card card--tint-navy reveal d4" style="justify-content:space-between;">
             <span class="tag-pill tag-pill--navy">JAFSA 53カ国293名・症例61件分析</span>
             <div class="kpi-label">留学生メンタルヘルスの「3つの落とし穴」</div>
@@ -869,42 +938,35 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 10 : PART 2-A WHAT STUDENTS CAN DO (07:20 - 08:15 | チン)
+         SLIDE 11 : PART 2-A WHAT STUDENTS CAN DO
          ==================================================================== -->
     <section class="slide"
-      data-slide="10"
+      data-slide="11"
       data-chapter="action"
       data-chapter-label="PART 2-A · 留学生ができること"
-      data-speaker="chin"
-      data-speaker-label="担当：チン（個人アクション）"
-      data-title="Part 2-A：留学生である「私たち」ができる3つの行動"
-      data-time="07:20–08:15"
       data-sources='[
         {"label":"出入国在留管理庁 外国人生活支援ポータル（FRESC）","url":"https://www.moj.go.jp/isa/support/portal/index.html"},
         {"label":"JASSO 進路状況調査","url":"https://www.studyinjapan.go.jp/ja/statistics/career-and-degrees/data/2605291100.html"}
       ]'>
       <div class="slide-inner">
-        <div class="slide-header reveal d1" style="flex-direction:row;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-          <div style="display:flex;flex-direction:column;gap:4px;">
-            <div class="eyebrow"><span class="eyebrow-line"></span>PART 2-A · ACTIONS BY INTERNATIONAL STUDENTS</div>
-            <h2 class="slide-title">私たち留学生自身ができる<span class="accent-navy">3つのアクション</span></h2>
-          </div>
-          <span class="tag-pill tag-pill--navy">カードをタップして強調表示</span>
+        <div class="slide-header reveal d1">
+          <div class="eyebrow"><span class="eyebrow-line"></span>PART 2-A · ACTIONS BY INTERNATIONAL STUDENTS</div>
+          <h2 class="slide-title">私たち留学生自身ができる<span class="accent-navy">3つのアクション</span></h2>
         </div>
 
-        <div class="grid-3" data-spotlight-group="students">
-          <article class="card action-card reveal d2" tabindex="0">
+        <div class="grid-3">
+          <article class="card action-card reveal d2">
             <span class="action-index">ACTION 01</span>
             <h3 class="action-title">「来日90日」の<br />セーフティネット構築</h3>
             <ul class="action-bullets">
               <li>来日初月に<strong>FRESC・自治体の多言語相談窓口・母国語対応クリニック</strong>をスマホに登録。</li>
               <li>「我慢（10.3%）」を美徳にせず、不眠や孤立感を感じた段階で早期に相談する習慣を持つ。</li>
-              <li>同国人コミュニティに加え、地域の交流会・サークルなど<strong>第2の居場所</strong>を1つ持つ。</li>
+              <li>閉じた生活圏から一歩出て、地域の交流会・サークルなど<strong>外部の居場所</strong>を1つ持つ。</li>
             </ul>
             <div class="action-foot">狙い：最脆弱期（来日3か月）の孤立と重症化を防ぐ</div>
           </article>
 
-          <article class="card action-card reveal d3" tabindex="0">
+          <article class="card action-card reveal d3">
             <span class="action-index">ACTION 02</span>
             <h3 class="action-title">データに基づく<br />早期キャリア設計</h3>
             <ul class="action-bullets">
@@ -915,7 +977,7 @@
             <div class="action-foot">狙い：進路の迷走と経済・将来不安の連鎖を断つ</div>
           </article>
 
-          <article class="card action-card reveal d4" tabindex="0">
+          <article class="card action-card reveal d4">
             <span class="action-index">ACTION 03</span>
             <h3 class="action-title">ピア・サポートと<br />「境界線」を守る自律</h3>
             <ul class="action-bullets">
@@ -928,22 +990,18 @@
         </div>
 
         <div class="takeaway-strip reveal d5">
-          <span>チン：「助けを求めることは弱さではない。自分と仲間を守る、最も賢い留学スキルです。」</span>
+          <span>「助けを求めることは弱さではない。自分と仲間を守る、最も賢い留学スキルです。」</span>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 11 : PART 2-B WHAT LANGUAGE SCHOOLS CAN DO (08:15 - 09:10 | ファン)
+         SLIDE 12 : PART 2-B WHAT LANGUAGE SCHOOLS CAN DO
          ==================================================================== -->
     <section class="slide"
-      data-slide="11"
+      data-slide="12"
       data-chapter="action"
       data-chapter-label="PART 2-B · 日本語学校ができること"
-      data-speaker="fan"
-      data-speaker-label="担当：ファン（語校改革提言）"
-      data-title="Part 2-B：日本語学校（語校）に求められる3つの変革"
-      data-time="08:15–09:10"
       data-sources='[
         {"label":"文部科学省 認定日本語教育機関ガイド","url":"https://www.nihongokyouiku.mext.go.jp/top/guide-japanese-language-institution"},
         {"label":"JASSO 生活実態調査（孤立37.7%・奨学金13.2%）","url":"https://www.studyinjapan.go.jp/ja/statistics/daily-life/data/2410311100.html"}
@@ -957,8 +1015,8 @@
           <span class="tag-pill tag-pill--emerald">文科省「認定日本語教育機関」制度と連動</span>
         </div>
 
-        <div class="grid-3" data-spotlight-group="schools">
-          <article class="card card--tint-emerald action-card action-card--emerald reveal d2" tabindex="0">
+        <div class="grid-3">
+          <article class="card card--tint-emerald action-card action-card--emerald reveal d2">
             <span class="action-index">REFORM 01</span>
             <h3 class="action-title">「出席率管理」から<br />「心の見守り」へ</h3>
             <ul class="action-bullets">
@@ -969,7 +1027,7 @@
             <div class="action-foot">根拠：入学前中国人30.9%抑うつ・来日初期の急悪化</div>
           </article>
 
-          <article class="card card--tint-emerald action-card action-card--emerald reveal d3" tabindex="0">
+          <article class="card card--tint-emerald action-card action-card--emerald reveal d3">
             <span class="action-index">REFORM 02</span>
             <h3 class="action-title">「排除」ではなく<br />医療・服薬の継続接続</h3>
             <ul class="action-bullets">
@@ -980,35 +1038,31 @@
             <div class="action-foot">根拠：JAFSA指摘「母国病歴の未把握」＆馬喰町事件の教訓</div>
           </article>
 
-          <article class="card card--tint-emerald action-card action-card--emerald reveal d4" tabindex="0">
+          <article class="card card--tint-emerald action-card action-card--emerald reveal d4">
             <span class="action-index">REFORM 03</span>
-            <h3 class="action-title">「孤立率37.7%」を破る<br />地域・大学・企業連携</h3>
+            <h3 class="action-title">「閉じた生活圏」を破る<br />地域・大学・企業連携</h3>
             <ul class="action-bullets">
               <li>近隣大学の日本人学生・地域自治体と組んだ<strong>定例交流プログラム</strong>をカリキュラム化。</li>
               <li>奨学金情報（現在13.2%）と適法なアルバイト先・企業見学会を学校主導で開拓。</li>
               <li>「日本語を教える場」から<strong>「日本社会への最初の安全な架け橋」</strong>へ役割を進化させる。</li>
             </ul>
-            <div class="action-foot">根拠：語校の日本人交流ゼロ37.7%（大学の約2倍）</div>
+            <div class="action-foot">根拠：語校の日本人交流ゼロ37.7%＆生活圏の閉塞構造</div>
           </article>
         </div>
 
         <div class="takeaway-strip takeaway-strip--emerald reveal d5">
-          <span>ファン：「語学学校は、40万人の留学生が日本社会と最初に出会う『玄関』です。その玄関に、確かな安全網を。」</span>
+          <span>「語学学校は、40万人の留学生が日本社会と最初に出会う『玄関』です。その玄関に、確かな安全網を。」</span>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 12 : CLOSING MANIFESTO (09:10 - 09:45 | チン＆ファン)
+         SLIDE 13 : CLOSING MANIFESTO
          ==================================================================== -->
     <section class="slide"
-      data-slide="12"
+      data-slide="13"
       data-chapter="action"
       data-chapter-label="CLOSING MESSAGE"
-      data-speaker="both"
-      data-speaker-label="発表：チン × ファン"
-      data-title="一つの悲劇で、40万人の未来を閉じないために"
-      data-time="09:10–09:45"
       data-sources='[]'>
       <div class="slide-inner">
         <div class="manifesto-wrap">
@@ -1016,14 +1070,12 @@
 
           <div class="duet-quotes">
             <div class="card card--tint-navy reveal d2">
-              <span class="tag-pill tag-pill--navy">チン｜CHIN</span>
-              <p style="margin:0;font-size:clamp(0.98rem,1.28vw,1.32rem);font-weight:700;line-height:1.6;color:var(--ink-primary);">
+              <p style="margin:0;font-size:clamp(0.98rem,1.28vw,1.32rem);font-weight:700;line-height:1.65;color:var(--ink-primary);">
                 「一つの悲劇は、確かに重い。<br />だからこそ、私たちは事実から逃げず、努力する13万人の中国留学生と40万人の仲間のリアルを伝えたい。」
               </p>
             </div>
             <div class="card card--tint-emerald reveal d3">
-              <span class="tag-pill tag-pill--emerald">ファン｜FAN</span>
-              <p style="margin:0;font-size:clamp(0.98rem,1.28vw,1.32rem);font-weight:700;line-height:1.6;color:var(--ink-primary);">
+              <p style="margin:0;font-size:clamp(0.98rem,1.28vw,1.32rem);font-weight:700;line-height:1.65;color:var(--ink-primary);">
                 「データが示したのは、恐怖ではない。<br />同世代より低い犯罪率の裏にあった、『経済』と『心の孤立』という解決可能な課題だった。」
               </p>
             </div>
@@ -1046,38 +1098,39 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 13 : ALL PRIMARY SOURCES & Q&A (09:45 - 10:00 | チン＆ファン)
+         SLIDE 14 : ALL PRIMARY SOURCES & Q&A
          ==================================================================== -->
     <section class="slide"
-      data-slide="13"
+      data-slide="14"
       data-chapter="intro"
       data-chapter-label="SOURCES & Q&A"
-      data-speaker="both"
-      data-speaker-label="発表：チン × ファン"
-      data-title="出典・一次資料一覧（クリックで閲覧可能）＆ Q&A"
-      data-time="09:45–10:00"
       data-sources='[]'>
       <div class="slide-inner">
         <div class="slide-header reveal d1">
           <div class="eyebrow"><span class="eyebrow-line"></span>PRIMARY SOURCES &amp; REFERENCES（全リンク実在検証済）</div>
-          <h2 class="slide-title" style="font-size:clamp(1.45rem,2.3vw,2.5rem);">出典・一次資料一覧 <span style="font-size:0.55em;font-weight:600;color:var(--ink-muted);">（タップで元資料を開けます）</span></h2>
+          <h2 class="slide-title" style="font-size:clamp(1.4rem,2.2vw,2.4rem);">出典・一次資料一覧 <span style="font-size:0.55em;font-weight:600;color:var(--ink-muted);">（タップで元資料を開けます）</span></h2>
         </div>
 
         <div class="sources-grid reveal d2">
           <div class="source-col">
-            <h3>📰 事件報道（2026年12月）</h3>
+            <h3>📰 事件報道・生活圏取材</h3>
             <a class="source-link-row" href="https://www.yomiuri.co.jp/national/incident/20261202-GYT1T00269/" target="_blank" rel="noopener noreferrer"><span>読売新聞：馬喰町駅突き落とし事件詳細</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.yomiuri.co.jp/national/incident/20261214-GYT1T00343/" target="_blank" rel="noopener noreferrer"><span>読売新聞：東京地検 鑑定留置を開始</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.fnn.jp/articles/-/1171385" target="_blank" rel="noopener noreferrer"><span>FNN：鑑定留置・容疑者供述の報道</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.nippon.com/ja/articles/-/58522" target="_blank" rel="noopener noreferrer"><span>nippon.com：容疑者背景・通院歴報道</span><span>↗</span></a>
+            <a class="source-link-row" href="https://toyokeizai.net/articles/-/967234" target="_blank" rel="noopener noreferrer"><span>東洋経済：馬喰町事件と13万中国留学生</span><span>↗</span></a>
+            <a class="source-link-row" href="https://toyokeizai.net/articles/-/891462" target="_blank" rel="noopener noreferrer"><span>東洋経済：高田馬場の「中国化」実態</span><span>↗</span></a>
+            <a class="source-link-row" href="https://www.fnn.jp/articles/-/834276" target="_blank" rel="noopener noreferrer"><span>FNN：急増する中国人向け進学塾取材</span><span>↗</span></a>
+            <a class="source-link-row" href="https://diamond.jp/articles/-/300568" target="_blank" rel="noopener noreferrer"><span>ダイヤモンド：留学生の孤独と閉鎖構造</span><span>↗</span></a>
           </div>
 
           <div class="source-col">
-            <h3>📊 留学生統計・進路・就職</h3>
+            <h3>📊 留学生統計・進路・経済</h3>
             <a class="source-link-row" href="https://www.studyinjapan.go.jp/ja/statistics/enrollment/data/2605291000.html" target="_blank" rel="noopener noreferrer"><span>JASSO 2025年度 外国人留学生在籍状況調査</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.studyinjapan.go.jp/ja/statistics/career-and-degrees/data/2605291100.html" target="_blank" rel="noopener noreferrer"><span>JASSO 2024年度 外国人留学生進路状況調査</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.moj.go.jp/isa/applications/resources/10_00013.html" target="_blank" rel="noopener noreferrer"><span>出入国在留管理庁 令和7年 留学生就職状況</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.studyinjapan.go.jp/ja/statistics/daily-life/data/2410311100.html" target="_blank" rel="noopener noreferrer"><span>JASSO 令和5年度 私費留学生生活実態調査</span><span>↗</span></a>
+            <a class="source-link-row" href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener noreferrer"><span>厚生労働省 地域別最低賃金一覧（R5年度）</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.moj.go.jp/isa/publications/press/13_00052.html" target="_blank" rel="noopener noreferrer"><span>出入国在留管理庁 在留外国人数（R6末）</span><span>↗</span></a>
             <a class="source-link-row" href="https://www.moj.go.jp/isa/publications/press/13_00062.html" target="_blank" rel="noopener noreferrer"><span>出入国在留管理庁 在留外国人数（R7末）</span><span>↗</span></a>
           </div>
@@ -1099,39 +1152,16 @@
             <strong>ご清聴ありがとうございました。</strong>
             <div style="margin-top:3px;"><span>ご質問・ご意見をお聞かせください（Q&amp;A）｜ 発表：チン ／ ファン</span></div>
           </div>
-          <a class="btn-secondary-hero" href="./script.html" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;">
-            発表台本（ルビ付）を見る ↗
-          </a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Persistent Bottom HUD (Clickable Per-Slide Sources + Touch Navigation) -->
+  <!-- Minimal Bottom HUD (Clickable Per-Slide Sources Only) -->
   <footer class="bottom-hud">
     <div class="hud-sources-slot" id="hudSources" aria-label="このスライドの出典リンク"></div>
-
-    <div class="nav-controls">
-      <div class="step-dots" id="stepDots" aria-hidden="true"></div>
-      <span class="slide-counter" id="slideCounter">01 / 13</span>
-      <button type="button" class="nav-circle" id="prevBtn" aria-label="前のスライド">←</button>
-      <button type="button" class="nav-circle" id="nextBtn" aria-label="次のスライド">→</button>
-    </div>
   </footer>
-
-  <!-- Slide Overview Modal -->
-  <div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h2 id="overviewTitle">全13スライド 目次（タップで移動）</h2>
-        <button type="button" class="hud-btn" id="closeOverviewBtn">✕ 閉じる</button>
-      </div>
-      <div class="modal-body">
-        <div class="overview-grid" id="overviewGrid"></div>
-      </div>
-    </div>
-  </div>
 
   <script src="./app.js"></script>
 </body>

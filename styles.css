@@ -4,7 +4,6 @@
    ========================================================================== */
 
 :root {
-  /* Light Editorial Palette */
   --bg-canvas: #f7f5f0;
   --bg-surface: #ffffff;
   --bg-subtle: #efece5;
@@ -13,61 +12,40 @@
   --bg-tint-emerald: #ecf7f4;
   --bg-tint-amber: #fdf6e9;
 
-  /* Ink & Typography Colors */
   --ink-primary: #111827;
   --ink-secondary: #374151;
   --ink-muted: #64748b;
   --ink-faint: #94a3b8;
 
-  /* Semantic Accents */
   --accent-navy: #1b3b6f;
   --accent-navy-bright: #2563eb;
   --accent-crimson: #c82828;
-  --accent-crimson-soft: #e14b4b;
   --accent-emerald: #0f766e;
-  --accent-emerald-bright: #14b8a6;
   --accent-amber: #b45309;
 
-  /* Presenter Identity */
-  --chin-bg: rgba(27, 59, 111, 0.1);
-  --chin-fg: #1b3b6f;
-  --chin-border: rgba(27, 59, 111, 0.25);
-  --fan-bg: rgba(15, 118, 110, 0.1);
-  --fan-fg: #0f766e;
-  --fan-border: rgba(15, 118, 110, 0.28);
-  --both-bg: rgba(200, 40, 40, 0.09);
-  --both-fg: #b91c1c;
-  --both-border: rgba(200, 40, 40, 0.25);
-
-  /* Borders & Elevation */
   --border-hairline: rgba(17, 24, 39, 0.09);
   --border-strong: rgba(17, 24, 39, 0.16);
   --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
   --shadow-float: 0 18px 46px -14px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
 
-  /* Fonts */
   --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
   --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
   --font-num: "Plus Jakarta Sans", "Inter", "Noto Sans JP", sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Radii & Spacing */
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 26px;
   --radius-pill: 999px;
 
-  /* Motion Curves */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Stage Dimensions */
-  --hud-top: clamp(54px, 6.2vh, 72px);
-  --hud-bottom: clamp(56px, 6.6vh, 76px);
+  --hud-top: clamp(50px, 5.8vh, 68px);
+  --hud-bottom: clamp(50px, 5.8vh, 68px);
   --pad-x: clamp(28px, 4.2vw, 76px);
 }
 
-/* Scale up cleanly for 60-inch 1080p/4K interactive classroom boards */
 @media (min-width: 1600px) and (min-height: 920px) {
   html {
     font-size: 18px;
@@ -155,7 +133,6 @@ button {
   background: radial-gradient(circle, rgba(27, 59, 111, 0.15), transparent 68%);
 }
 
-/* Chapter color shifts */
 body[data-chapter="china"] .ambient-orb--1 {
   background: radial-gradient(circle, rgba(37, 99, 235, 0.18), transparent 68%);
   transform: translate(-6vw, 4vh);
@@ -193,8 +170,25 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 /* ==========================================================================
-   Top & Bottom Persistent Presentation HUD (Touch-Friendly for 60" Board)
+   Minimal Top & Bottom HUD
    ========================================================================== */
+.progress-bar-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: rgba(17, 24, 39, 0.06);
+  z-index: 50;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-navy), var(--accent-crimson));
+  transition: width 0.55s var(--ease-spring);
+}
+
 .top-hud {
   position: fixed;
   top: 0;
@@ -257,55 +251,15 @@ body[data-chapter="action"] .ambient-orb--2 {
   flex-shrink: 0;
 }
 
-.presenter-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: clamp(0.76rem, 0.92vw, 0.95rem);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  border: 1px solid transparent;
-  transition: all 0.35s var(--ease-spring);
-  white-space: nowrap;
-}
-
-.presenter-badge::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.presenter-badge[data-speaker="chin"] {
-  background: var(--chin-bg);
-  color: var(--chin-fg);
-  border-color: var(--chin-border);
-}
-
-.presenter-badge[data-speaker="fan"] {
-  background: var(--fan-bg);
-  color: var(--fan-fg);
-  border-color: var(--fan-border);
-}
-
-.presenter-badge[data-speaker="both"] {
-  background: var(--both-bg);
-  color: var(--both-fg);
-  border-color: var(--both-border);
-}
-
 .hud-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   min-height: 40px;
-  padding: 0 13px;
+  padding: 0 14px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.84);
   border: 1px solid var(--border-hairline);
   color: var(--ink-secondary);
   font-size: clamp(0.74rem, 0.86vw, 0.88rem);
@@ -323,24 +277,12 @@ body[data-chapter="action"] .ambient-orb--2 {
   outline: none;
 }
 
-.hud-btn:active {
-  transform: scale(0.96);
-}
-
 .hud-btn.is-active {
   background: var(--ink-primary);
   color: #ffffff;
   border-color: var(--ink-primary);
 }
 
-.hud-timer {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  min-width: 76px;
-}
-
-/* Bottom HUD */
 .bottom-hud {
   position: fixed;
   bottom: 0;
@@ -350,31 +292,14 @@ body[data-chapter="action"] .ambient-orb--2 {
   padding: 0 var(--pad-x);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 12px;
   z-index: 40;
   pointer-events: none;
 }
 
 .bottom-hud > * {
   pointer-events: auto;
-}
-
-.progress-bar-track {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3.5px;
-  background: rgba(17, 24, 39, 0.06);
-  z-index: 50;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--accent-navy), var(--accent-crimson));
-  transition: width 0.55s var(--ease-spring);
 }
 
 .hud-sources-slot {
@@ -385,7 +310,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
-  max-height: 44px;
+  max-height: 42px;
 }
 
 .source-chip {
@@ -394,7 +319,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   gap: 5px;
   padding: 5px 11px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid var(--border-hairline);
   font-size: clamp(0.68rem, 0.78vw, 0.8rem);
   font-weight: 600;
@@ -416,76 +341,35 @@ body[data-chapter="action"] .ambient-orb--2 {
   opacity: 0.75;
 }
 
-.nav-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.step-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 6px;
-}
-
-.step-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(17, 24, 39, 0.18);
-  transition: all 0.35s var(--ease-spring);
-}
-
-.step-dot.is-done {
-  background: var(--accent-navy);
-}
-
-.step-dot.is-current {
-  width: 20px;
-  background: var(--accent-crimson);
-}
-
-.slide-counter {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
-  font-weight: 600;
-  color: var(--ink-secondary);
-  min-width: 56px;
-  text-align: center;
-}
-
-.nav-circle {
-  width: 46px;
-  height: 46px;
+/* Subtle Tap Feedback Pulse (Left = Prev, Right = Next) */
+.tap-feedback {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%) scale(0.8);
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-  display: inline-flex;
+  background: rgba(17, 24, 39, 0.1);
+  backdrop-filter: blur(8px);
+  color: var(--ink-primary);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-primary);
-  font-size: 1.15rem;
-  transition: all 0.22s var(--ease-spring);
-}
-
-.nav-circle:hover {
-  background: var(--ink-primary);
-  color: #ffffff;
-  border-color: var(--ink-primary);
-  transform: scale(1.06);
-}
-
-.nav-circle:active {
-  transform: scale(0.94);
-}
-
-.nav-circle:disabled {
-  opacity: 0.32;
+  opacity: 0;
   pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.26s ease, transform 0.3s var(--ease-spring);
+}
+
+.tap-feedback--left { left: clamp(14px, 2vw, 32px); }
+.tap-feedback--right { right: clamp(14px, 2vw, 32px); }
+
+.tap-feedback.is-flash {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.04);
 }
 
 /* ==========================================================================
@@ -496,12 +380,13 @@ body[data-chapter="action"] .ambient-orb--2 {
   inset: 0;
   z-index: 10;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .slide {
   position: absolute;
   inset: 0;
-  padding: calc(var(--hud-top) + clamp(6px, 1.2vh, 18px)) var(--pad-x) calc(var(--hud-bottom) + clamp(6px, 1.2vh, 18px));
+  padding: calc(var(--hud-top) + clamp(4px, 1vh, 14px)) var(--pad-x) calc(var(--hud-bottom) + clamp(4px, 1vh, 14px));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
@@ -510,9 +395,9 @@ body[data-chapter="action"] .ambient-orb--2 {
   pointer-events: none;
   transform: translate3d(56px, 0, 0) scale(0.985);
   transition:
-    opacity 0.58s var(--ease-spring),
-    transform 0.68s var(--ease-spring),
-    visibility 0s linear 0.68s;
+    opacity 0.56s var(--ease-spring),
+    transform 0.66s var(--ease-spring),
+    visibility 0s linear 0.66s;
   overflow-x: hidden;
   overflow-y: hidden;
 }
@@ -527,8 +412,8 @@ body[data-chapter="action"] .ambient-orb--2 {
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 0.58s var(--ease-spring),
-    transform 0.68s var(--ease-spring),
+    opacity 0.56s var(--ease-spring),
+    transform 0.66s var(--ease-spring),
     visibility 0s linear 0s;
 }
 
@@ -536,22 +421,20 @@ body[data-chapter="action"] .ambient-orb--2 {
   width: 100%;
   max-width: 1620px;
   height: 100%;
-  max-height: calc(100dvh - var(--hud-top) - var(--hud-bottom) - 16px);
+  max-height: calc(100dvh - var(--hud-top) - var(--hud-bottom) - 12px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(14px, 2.1vh, 28px);
+  gap: clamp(12px, 1.85vh, 24px);
   min-width: 0;
 }
 
-/* ==========================================================================
-   Staggered Entry & Progressive Step Reveal Animations
-   ========================================================================== */
+/* Staggered Entry */
 .slide .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.62s var(--ease-spring), transform 0.68s var(--ease-spring);
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease-spring), transform 0.65s var(--ease-spring);
 }
 
 .slide.is-active .reveal {
@@ -559,26 +442,12 @@ body[data-chapter="action"] .ambient-orb--2 {
   transform: translateY(0);
 }
 
-.slide.is-active .reveal.d1 { transition-delay: 0.08s; }
-.slide.is-active .reveal.d2 { transition-delay: 0.16s; }
-.slide.is-active .reveal.d3 { transition-delay: 0.24s; }
-.slide.is-active .reveal.d4 { transition-delay: 0.32s; }
-.slide.is-active .reveal.d5 { transition-delay: 0.40s; }
-.slide.is-active .reveal.d6 { transition-delay: 0.48s; }
-
-/* Step-controlled elements */
-.slide [data-step] {
-  opacity: 0.16;
-  transform: translateY(14px) scale(0.985);
-  filter: blur(2px);
-  transition: opacity 0.55s var(--ease-spring), transform 0.6s var(--ease-spring), filter 0.45s ease;
-}
-
-.slide [data-step].step-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-}
+.slide.is-active .reveal.d1 { transition-delay: 0.06s; }
+.slide.is-active .reveal.d2 { transition-delay: 0.14s; }
+.slide.is-active .reveal.d3 { transition-delay: 0.22s; }
+.slide.is-active .reveal.d4 { transition-delay: 0.30s; }
+.slide.is-active .reveal.d5 { transition-delay: 0.38s; }
+.slide.is-active .reveal.d6 { transition-delay: 0.46s; }
 
 /* ==========================================================================
    Shared Editorial Typography & Layout Primitives
@@ -586,7 +455,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 .slide-header {
   display: flex;
   flex-direction: column;
-  gap: clamp(4px, 0.7vh, 10px);
+  gap: clamp(4px, 0.6vh, 9px);
   min-width: 0;
 }
 
@@ -594,7 +463,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: clamp(0.76rem, 0.95vw, 0.98rem);
+  font-size: clamp(0.74rem, 0.92vw, 0.95rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -622,7 +491,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 .slide-title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.65rem, 2.85vw, 3.1rem);
+  font-size: clamp(1.55rem, 2.7vw, 2.95rem);
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.015em;
@@ -634,54 +503,44 @@ body[data-chapter="action"] .ambient-orb--2 {
 .slide-title .accent-navy { color: var(--accent-navy); }
 .slide-title .accent-emerald { color: var(--accent-emerald); }
 
-.slide-lead {
-  margin: 0;
-  font-size: clamp(0.92rem, 1.2vw, 1.24rem);
-  line-height: 1.55;
-  color: var(--ink-secondary);
-  max-width: 72ch;
-  overflow-wrap: anywhere;
-}
-
-/* Grids (strictly minmax(0, 1fr) — zero horizontal overflow!) */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 28px);
+  gap: clamp(12px, 1.6vw, 24px);
   min-width: 0;
 }
 
 .grid-2-asym {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.25fr);
-  gap: clamp(16px, 2vw, 30px);
+  gap: clamp(14px, 1.8vw, 28px);
+  min-width: 0;
+}
+
+.grid-2-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+  gap: clamp(14px, 1.8vw, 26px);
+  align-items: stretch;
   min-width: 0;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(12px, 1.5vw, 22px);
   min-width: 0;
 }
 
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 20px);
-  min-width: 0;
-}
-
-/* Editorial Cards */
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: clamp(16px, 1.9vw, 28px);
+  padding: clamp(14px, 1.7vw, 26px);
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.1vh, 14px);
+  gap: clamp(7px, 1vh, 13px);
   min-width: 0;
   position: relative;
   overflow: hidden;
@@ -716,7 +575,109 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .card--dark-editorial .kpi-label,
 .card--dark-editorial .card-desc {
-  color: rgba(248, 250, 252, 0.8);
+  color: rgba(248, 250, 252, 0.82);
+}
+
+/* ==========================================================================
+   Real Editorial Press Photo Frame (Magazine / Nikkei Style)
+   ========================================================================== */
+.press-figure {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.press-figure-media {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #111827;
+}
+
+.press-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.06);
+  transition: transform 1.2s var(--ease-spring);
+}
+
+.slide.is-active .press-figure img {
+  transform: scale(1);
+}
+
+.press-figure-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.18) 48%, rgba(15, 23, 42, 0.04) 100%);
+  pointer-events: none;
+}
+
+.press-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.press-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 15px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.press-caption strong {
+  font-size: clamp(0.8rem, 0.96vw, 0.98rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.press-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  font-size: clamp(0.68rem, 0.78vw, 0.78rem);
+  color: #cbd5e1;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.press-caption a:hover {
+  color: #ffffff;
+}
+
+/* Compact inline editorial photo strip */
+.press-figure--strip {
+  border-radius: var(--radius-md);
+  height: clamp(128px, 18vh, 190px);
+  box-shadow: var(--shadow-card);
 }
 
 /* KPI Numbers */
@@ -729,9 +690,9 @@ body[data-chapter="action"] .ambient-orb--2 {
   color: var(--ink-primary);
 }
 
-.kpi-num--xl { font-size: clamp(2.5rem, 4.8vw, 5.1rem); }
-.kpi-num--lg { font-size: clamp(2rem, 3.6vw, 3.8rem); }
-.kpi-num--md { font-size: clamp(1.55rem, 2.5vw, 2.65rem); }
+.kpi-num--xl { font-size: clamp(2.35rem, 4.4vw, 4.7rem); }
+.kpi-num--lg { font-size: clamp(1.85rem, 3.3vw, 3.5rem); }
+.kpi-num--md { font-size: clamp(1.42rem, 2.3vw, 2.45rem); }
 
 .kpi-unit {
   font-family: var(--font-sans);
@@ -739,11 +700,10 @@ body[data-chapter="action"] .ambient-orb--2 {
   font-weight: 700;
   letter-spacing: 0;
   margin-left: 3px;
-  vertical-align: baseline;
 }
 
 .kpi-label {
-  font-size: clamp(0.82rem, 1.02vw, 1.05rem);
+  font-size: clamp(0.8rem, 0.98vw, 1.02rem);
   font-weight: 700;
   color: var(--ink-secondary);
   line-height: 1.35;
@@ -751,8 +711,8 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .card-desc {
   margin: 0;
-  font-size: clamp(0.8rem, 0.96vw, 1rem);
-  line-height: 1.55;
+  font-size: clamp(0.78rem, 0.92vw, 0.96rem);
+  line-height: 1.52;
   color: var(--ink-secondary);
   overflow-wrap: anywhere;
 }
@@ -764,7 +724,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   align-self: flex-start;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
-  font-size: clamp(0.7rem, 0.84vw, 0.86rem);
+  font-size: clamp(0.68rem, 0.82vw, 0.84rem);
   font-weight: 700;
   background: var(--bg-subtle);
   color: var(--ink-secondary);
@@ -775,18 +735,32 @@ body[data-chapter="action"] .ambient-orb--2 {
 .tag-pill--emerald { background: rgba(15, 118, 110, 0.12); color: var(--accent-emerald); }
 .tag-pill--amber { background: rgba(180, 83, 9, 0.12); color: var(--accent-amber); }
 
-/* Takeaway Strip */
+.min-wage-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(180, 83, 9, 0.08);
+  border: 1px solid rgba(180, 83, 9, 0.22);
+  font-size: clamp(0.72rem, 0.84vw, 0.84rem);
+  font-weight: 700;
+  color: #92400e;
+  line-height: 1.4;
+}
+
 .takeaway-strip {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: clamp(11px, 1.3vh, 16px) clamp(16px, 1.8vw, 24px);
+  padding: clamp(10px, 1.2vh, 15px) clamp(15px, 1.7vw, 22px);
   border-radius: var(--radius-md);
   background: #ffffff;
   border: 1px solid var(--border-hairline);
   border-left: 5px solid var(--accent-navy);
   box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.08);
-  font-size: clamp(0.86rem, 1.08vw, 1.12rem);
+  font-size: clamp(0.84rem, 1.04vw, 1.08rem);
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.45;
@@ -816,7 +790,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   background: rgba(200, 40, 40, 0.09);
   border: 1px solid rgba(200, 40, 40, 0.22);
   color: var(--accent-crimson);
-  font-size: clamp(0.78rem, 0.98vw, 1.02rem);
+  font-size: clamp(0.78rem, 0.96vw, 1rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   align-self: flex-start;
@@ -825,7 +799,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 .cover-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.9vw, 5.2rem);
+  font-size: clamp(2.4rem, 4.8vw, 5.1rem);
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.02em;
@@ -858,7 +832,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .cover-subtitle {
   margin: 0;
-  font-size: clamp(1.05rem, 1.48vw, 1.56rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.52rem);
   font-weight: 600;
   color: var(--ink-secondary);
   line-height: 1.5;
@@ -866,7 +840,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .cover-en {
   font-family: var(--font-mono);
-  font-size: clamp(0.74rem, 0.9vw, 0.92rem);
+  font-size: clamp(0.74rem, 0.88vw, 0.9rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -888,7 +862,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   border-radius: var(--radius-pill);
   background: var(--ink-primary);
   color: #ffffff;
-  font-size: clamp(0.88rem, 1.05vw, 1.08rem);
+  font-size: clamp(0.88rem, 1.04vw, 1.06rem);
   font-weight: 700;
   box-shadow: 0 14px 32px -10px rgba(17, 24, 39, 0.45);
   transition: all 0.25s var(--ease-spring);
@@ -899,64 +873,41 @@ body[data-chapter="action"] .ambient-orb--2 {
   transform: translateY(-2px);
 }
 
-.btn-secondary-hero {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--border-strong);
-  color: var(--ink-primary);
-  font-size: clamp(0.84rem, 1vw, 1rem);
-  font-weight: 700;
-  transition: all 0.25s var(--ease-spring);
-}
-
-.btn-secondary-hero:hover {
-  background: #ffffff;
-  border-color: var(--accent-navy);
-  color: var(--accent-navy);
-  transform: translateY(-2px);
-}
-
 .cover-meta-card {
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: clamp(20px, 2.2vw, 32px);
+  padding: clamp(20px, 2.2vw, 30px);
   box-shadow: var(--shadow-float);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.presenter-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.presenter-chip-card {
-  padding: 12px 14px;
+.cover-author-box {
+  padding: 14px 18px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
   background: var(--bg-canvas);
+  border-left: 4px solid var(--accent-navy);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.presenter-chip-card strong {
-  font-size: clamp(1rem, 1.3vw, 1.35rem);
-  font-weight: 800;
+.cover-author-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
 }
 
-.presenter-chip-card span {
-  font-size: clamp(0.72rem, 0.84vw, 0.84rem);
-  color: var(--ink-muted);
-  line-height: 1.35;
+.cover-author-names {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.85vw, 1.95rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: 0.06em;
 }
 
 .cover-stat-trio {
@@ -975,7 +926,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .cover-stat-mini strong {
   font-family: var(--font-num);
-  font-size: clamp(1.1rem, 1.55vw, 1.65rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
   font-weight: 800;
   color: var(--accent-navy);
 }
@@ -986,88 +937,81 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 /* ==========================================================================
-   Slide 02 — Horizontal Timeline
+   Slide 02 — Vertical Timeline + Real News Photo Split
    ========================================================================== */
-.timeline-wrap {
+.v-timeline {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 26px);
-  padding-top: 14px;
-}
-
-.timeline-track {
-  position: absolute;
-  top: 26px;
-  left: 12px;
-  right: calc(33.333% - 14px);
-  height: 3px;
-  background: rgba(17, 24, 39, 0.1);
-  border-radius: 3px;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.timeline-track-fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--accent-navy), var(--accent-crimson));
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 1.1s var(--ease-spring) 0.25s;
-}
-
-.slide.is-active .timeline-track-fill {
-  transform: scaleX(1);
-}
-
-.timeline-node {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: clamp(10px, 1.3vh, 16px);
+  padding-left: 28px;
 }
 
-.timeline-dot {
-  width: 24px;
-  height: 24px;
+.v-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent-navy), var(--accent-crimson), var(--accent-navy));
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1s var(--ease-spring) 0.2s;
+}
+
+.slide.is-active .v-timeline::before {
+  transform: scaleY(1);
+}
+
+.v-timeline-item {
+  position: relative;
+}
+
+.v-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 18px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #ffffff;
-  border: 5px solid var(--accent-navy);
-  box-shadow: 0 0 0 6px var(--bg-canvas);
+  border: 4px solid var(--accent-navy);
+  box-shadow: 0 0 0 4px var(--bg-canvas);
 }
 
-.timeline-node--alert .timeline-dot {
+.v-timeline-item--alert::before {
   border-color: var(--accent-crimson);
-  box-shadow: 0 0 0 6px var(--bg-canvas), 0 0 0 12px rgba(200, 40, 40, 0.14);
+  box-shadow: 0 0 0 4px var(--bg-canvas), 0 0 0 9px rgba(200, 40, 40, 0.14);
 }
 
 .timeline-date {
   font-family: var(--font-mono);
-  font-size: clamp(0.78rem, 0.95vw, 0.98rem);
+  font-size: clamp(0.76rem, 0.9vw, 0.92rem);
   font-weight: 700;
   color: var(--accent-navy);
 }
 
-.timeline-node--alert .timeline-date {
+.v-timeline-item--alert .timeline-date {
   color: var(--accent-crimson);
 }
 
 /* ==========================================================================
-   Animated Horizontal Bars & Data Viz Components
+   Animated Horizontal Bars & Stacked Bars
    ========================================================================== */
 .bar-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1.4vh, 16px);
+  gap: clamp(9px, 1.25vh, 14px);
   min-width: 0;
 }
 
 .bar-row {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -1076,7 +1020,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  font-size: clamp(0.8rem, 0.98vw, 1.02rem);
+  font-size: clamp(0.78rem, 0.94vw, 0.98rem);
   font-weight: 700;
   color: var(--ink-primary);
 }
@@ -1090,7 +1034,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .bar-track {
   width: 100%;
-  height: clamp(14px, 2vh, 22px);
+  height: clamp(13px, 1.85vh, 20px);
   border-radius: var(--radius-pill);
   background: rgba(17, 24, 39, 0.07);
   overflow: hidden;
@@ -1111,10 +1055,9 @@ body[data-chapter="action"] .ambient-orb--2 {
 .bar-fill--slate { background: linear-gradient(90deg, #94a3b8, #64748b); }
 .bar-fill--amber { background: linear-gradient(90deg, #f59e0b, #b45309); }
 
-/* Stacked Bar */
 .stacked-bar {
   width: 100%;
-  height: clamp(26px, 3.6vh, 40px);
+  height: clamp(24px, 3.4vh, 36px);
   border-radius: var(--radius-md);
   background: rgba(17, 24, 39, 0.06);
   display: flex;
@@ -1129,40 +1072,12 @@ body[data-chapter="action"] .ambient-orb--2 {
   justify-content: center;
   font-family: var(--font-num);
   font-weight: 800;
-  font-size: clamp(0.75rem, 0.95vw, 0.98rem);
+  font-size: clamp(0.74rem, 0.9vw, 0.94rem);
   color: #ffffff;
   width: 0%;
   transition: width 1.1s var(--ease-spring);
   white-space: nowrap;
   overflow: hidden;
-}
-
-/* Donut Chart SVG */
-.donut-wrap {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2vw, 28px);
-}
-
-.donut-svg {
-  width: clamp(118px, 12vw, 172px);
-  height: clamp(118px, 12vw, 172px);
-  flex-shrink: 0;
-  transform: rotate(-90deg);
-}
-
-.donut-ring-bg {
-  fill: none;
-  stroke: rgba(17, 24, 39, 0.08);
-  stroke-width: 15;
-}
-
-.donut-ring-val {
-  fill: none;
-  stroke: var(--accent-navy);
-  stroke-width: 15;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 1.25s var(--ease-spring);
 }
 
 /* ==========================================================================
@@ -1172,7 +1087,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px;
+  padding: 5px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--border-hairline);
@@ -1182,10 +1097,10 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 .phase-tab {
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 42px;
+  padding: 0 16px;
   border-radius: var(--radius-pill);
-  font-size: clamp(0.78rem, 0.95vw, 0.98rem);
+  font-size: clamp(0.76rem, 0.92vw, 0.94rem);
   font-weight: 700;
   color: var(--ink-secondary);
   transition: all 0.3s var(--ease-spring);
@@ -1220,7 +1135,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 .crime-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
-  gap: clamp(16px, 2vw, 28px);
+  gap: clamp(14px, 1.8vw, 26px);
   align-items: stretch;
   min-width: 0;
 }
@@ -1228,7 +1143,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 .crime-bar-group {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1.45vh, 17px);
+  gap: clamp(10px, 1.4vh, 16px);
 }
 
 .crime-row {
@@ -1256,9 +1171,9 @@ body[data-chapter="action"] .ambient-orb--2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: var(--radius-md);
-  font-size: clamp(0.84rem, 1.04vw, 1.08rem);
+  font-size: clamp(0.82rem, 1vw, 1.04rem);
   font-weight: 800;
   transition: all 0.45s var(--ease-spring);
 }
@@ -1292,14 +1207,89 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 /* ==========================================================================
-   Slide 08 — Convergence Diagram (Blind Spot → Incident)
+   Slide 08 (NEW) — Closed Living Circle (語校・私塾・寮・バイト)
+   ========================================================================== */
+.loop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(10px, 1.2vw, 16px);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.loop-node {
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  border-top: 3.5px solid var(--accent-crimson);
+  border-radius: var(--radius-md);
+  padding: clamp(14px, 1.5vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.loop-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.loop-step {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(200, 40, 40, 0.1);
+  color: var(--accent-crimson);
+}
+
+.loop-node h3 {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.12vw, 1.16rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.quote-callout {
+  padding: clamp(12px, 1.3vh, 16px) clamp(16px, 1.6vw, 22px);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #162238 0%, #243b61 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow-card);
+}
+
+.quote-callout blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.96rem, 1.22vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.quote-callout cite {
+  font-style: normal;
+  font-size: clamp(0.7rem, 0.8vw, 0.8rem);
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Slide 09 — Convergence Diagram + Photo
    ========================================================================== */
 .converge-box {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.15fr);
   align-items: center;
-  gap: clamp(8px, 1vw, 14px);
-  padding: clamp(14px, 1.6vw, 22px);
+  gap: clamp(8px, 0.9vw, 12px);
+  padding: clamp(12px, 1.3vw, 18px);
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
   border: 1px solid rgba(200, 40, 40, 0.2);
@@ -1310,7 +1300,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   background: #ffffff;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: clamp(10px, 1.1vw, 15px);
+  padding: clamp(9px, 1vw, 13px);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -1318,19 +1308,19 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 .converge-pill strong {
-  font-size: clamp(0.84rem, 1vw, 1.04rem);
+  font-size: clamp(0.8rem, 0.96vw, 1rem);
   color: var(--ink-primary);
 }
 
 .converge-pill span {
-  font-size: clamp(0.72rem, 0.85vw, 0.86rem);
+  font-size: clamp(0.7rem, 0.82vw, 0.83rem);
   color: var(--ink-muted);
   line-height: 1.35;
 }
 
 .converge-op {
   font-family: var(--font-num);
-  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+  font-size: clamp(1rem, 1.35vw, 1.45rem);
   font-weight: 800;
   color: var(--accent-crimson);
   text-align: center;
@@ -1340,25 +1330,25 @@ body[data-chapter="action"] .ambient-orb--2 {
   background: var(--accent-crimson);
   color: #ffffff;
   border-radius: var(--radius-md);
-  padding: clamp(12px, 1.2vw, 16px);
+  padding: clamp(10px, 1.1vw, 14px);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
 .converge-result strong {
-  font-size: clamp(0.88rem, 1.06vw, 1.1rem);
+  font-size: clamp(0.84rem, 1vw, 1.04rem);
   line-height: 1.35;
 }
 
 .converge-result span {
-  font-size: clamp(0.72rem, 0.85vw, 0.86rem);
+  font-size: clamp(0.7rem, 0.82vw, 0.83rem);
   opacity: 0.92;
   line-height: 1.35;
 }
 
 /* ==========================================================================
-   Slide 09 — Mental Health Risk Chips & Traps
+   Slide 10 — Mental Health Risk Chips & Traps
    ========================================================================== */
 .risk-chips {
   display: flex;
@@ -1379,28 +1369,28 @@ body[data-chapter="action"] .ambient-orb--2 {
 .trap-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .trap-item {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: 26px minmax(0, 1fr);
   gap: 10px;
   align-items: start;
-  padding: 10px 12px;
+  padding: 9px 11px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.86);
   border: 1px solid var(--border-hairline);
 }
 
 .trap-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   background: var(--accent-navy);
   color: #ffffff;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -1409,54 +1399,32 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .trap-item strong {
   display: block;
-  font-size: clamp(0.82rem, 0.96vw, 0.98rem);
+  font-size: clamp(0.8rem, 0.94vw, 0.96rem);
   color: var(--ink-primary);
   margin-bottom: 2px;
 }
 
 .trap-item p {
   margin: 0;
-  font-size: clamp(0.74rem, 0.86vw, 0.86rem);
+  font-size: clamp(0.72rem, 0.84vw, 0.84rem);
   color: var(--ink-secondary);
-  line-height: 1.42;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
-   Slides 10 & 11 — Tap-to-Spotlight Action Cards
+   Slides 11 & 12 — Action & Reform Cards
    ========================================================================== */
 .action-card {
-  cursor: pointer;
   border-top: 4px solid var(--accent-navy);
-  transition: transform 0.38s var(--ease-spring), box-shadow 0.38s var(--ease-spring), border-color 0.3s ease, opacity 0.3s ease;
 }
 
 .action-card--emerald {
   border-top-color: var(--accent-emerald);
 }
 
-.action-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-float);
-}
-
-.action-card.is-spotlight {
-  transform: translateY(-6px) scale(1.015);
-  box-shadow: 0 22px 48px -14px rgba(27, 59, 111, 0.22);
-  border-color: var(--accent-navy);
-}
-
-.action-card--emerald.is-spotlight {
-  box-shadow: 0 22px 48px -14px rgba(15, 118, 110, 0.24);
-  border-color: var(--accent-emerald);
-}
-
-.action-card.is-dimmed {
-  opacity: 0.56;
-}
-
 .action-index {
   font-family: var(--font-mono);
-  font-size: clamp(0.84rem, 1vw, 1.02rem);
+  font-size: clamp(0.82rem, 0.96vw, 0.98rem);
   font-weight: 700;
   color: var(--accent-navy);
   letter-spacing: 0.08em;
@@ -1468,7 +1436,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .action-title {
   margin: 0;
-  font-size: clamp(1.08rem, 1.42vw, 1.52rem);
+  font-size: clamp(1.04rem, 1.38vw, 1.46rem);
   font-weight: 800;
   line-height: 1.3;
   color: var(--ink-primary);
@@ -1486,7 +1454,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 .action-bullets li {
   position: relative;
   padding-left: 16px;
-  font-size: clamp(0.8rem, 0.96vw, 0.98rem);
+  font-size: clamp(0.78rem, 0.94vw, 0.96rem);
   line-height: 1.48;
   color: var(--ink-secondary);
 }
@@ -1510,7 +1478,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px dashed var(--border-hairline);
-  font-size: clamp(0.74rem, 0.86vw, 0.88rem);
+  font-size: clamp(0.72rem, 0.84vw, 0.86rem);
   font-weight: 700;
   color: var(--accent-navy);
 }
@@ -1520,7 +1488,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 /* ==========================================================================
-   Slide 12 — Closing Manifesto
+   Slide 13 — Closing Manifesto
    ========================================================================== */
 .manifesto-wrap {
   display: flex;
@@ -1550,18 +1518,18 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .manifesto-sub {
   margin: 0;
-  font-size: clamp(1.05rem, 1.55vw, 1.65rem);
+  font-size: clamp(1.05rem, 1.52vw, 1.62rem);
   font-weight: 700;
   color: var(--accent-navy);
 }
 
 /* ==========================================================================
-   Slide 13 — All Verified Sources & Q&A
+   Slide 14 — All Verified Sources & Q&A
    ========================================================================== */
 .sources-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 20px);
+  gap: clamp(10px, 1.3vw, 18px);
   min-width: 0;
 }
 
@@ -1569,17 +1537,17 @@ body[data-chapter="action"] .ambient-orb--2 {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: clamp(14px, 1.4vw, 20px);
+  padding: clamp(12px, 1.3vw, 18px);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   box-shadow: var(--shadow-card);
 }
 
 .source-col h3 {
   margin: 0 0 4px;
-  font-size: clamp(0.84rem, 1vw, 1.02rem);
+  font-size: clamp(0.82rem, 0.96vw, 0.98rem);
   font-weight: 800;
   color: var(--accent-navy);
   display: flex;
@@ -1592,10 +1560,10 @@ body[data-chapter="action"] .ambient-orb--2 {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 9px;
-  border-radius: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
   background: var(--bg-canvas);
-  font-size: clamp(0.72rem, 0.82vw, 0.84rem);
+  font-size: clamp(0.68rem, 0.78vw, 0.8rem);
   font-weight: 600;
   color: var(--ink-secondary);
   transition: all 0.2s ease;
@@ -1617,7 +1585,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: clamp(12px, 1.4vh, 18px) clamp(18px, 2vw, 28px);
+  padding: clamp(11px, 1.3vh, 16px) clamp(18px, 2vw, 26px);
   border-radius: var(--radius-md);
   background: var(--ink-primary);
   color: #ffffff;
@@ -1625,130 +1593,23 @@ body[data-chapter="action"] .ambient-orb--2 {
 
 .qa-banner strong {
   font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 1.55vw, 1.6rem);
+  font-size: clamp(1.08rem, 1.5vw, 1.55rem);
   letter-spacing: 0.04em;
 }
 
 .qa-banner span {
-  font-size: clamp(0.78rem, 0.92vw, 0.94rem);
+  font-size: clamp(0.76rem, 0.9vw, 0.92rem);
   color: rgba(255, 255, 255, 0.78);
 }
 
 /* ==========================================================================
-   Modals: Slide Overview Grid & All Sources Drawer
-   ========================================================================== */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: rgba(15, 23, 42, 0.48);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(16px, 3vw, 40px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
-}
-
-.modal-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.3s ease, visibility 0s linear 0s;
-}
-
-.modal-panel {
-  width: min(1240px, 100%);
-  max-height: 86dvh;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.28);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transform: translateY(16px) scale(0.97);
-  transition: transform 0.38s var(--ease-spring);
-}
-
-.modal-backdrop.is-open .modal-panel {
-  transform: translateY(0) scale(1);
-}
-
-.modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.modal-head h2 {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.modal-body {
-  padding: 20px 24px;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.overview-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 12px;
-}
-
-.overview-tile {
-  text-align: left;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: #ffffff;
-  border: 1px solid var(--border-hairline);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  transition: all 0.22s var(--ease-spring);
-}
-
-.overview-tile:hover {
-  border-color: var(--accent-navy);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
-}
-
-.overview-tile.is-current {
-  border: 2px solid var(--accent-crimson);
-  background: #fff9f9;
-}
-
-.overview-tile-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-}
-
-.overview-tile strong {
-  font-size: 0.92rem;
-  line-height: 1.35;
-  color: var(--ink-primary);
-}
-
-/* ==========================================================================
-   Responsive Safety (Tablet / Smaller 1280x720 Projectors / Narrow Screens)
+   Responsive Safety
    ========================================================================== */
 @media (max-width: 1120px) {
   .cover-layout,
   .crime-stage,
-  .grid-2-asym {
+  .grid-2-asym,
+  .grid-2-photo {
     grid-template-columns: minmax(0, 1fr);
   }
   .converge-box {
@@ -1770,7 +1631,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 @media (max-width: 780px) {
-  .grid-2, .grid-3, .grid-4, .timeline-wrap, .duet-quotes, .sources-grid {
+  .grid-2, .grid-3, .loop-grid, .duet-quotes, .sources-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .hud-title-mini, .hud-chapter-pill {
@@ -1778,16 +1639,8 @@ body[data-chapter="action"] .ambient-orb--2 {
   }
 }
 
-/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
-  /* Scale up cleanly for 60-inch 1080p/4K interactive classroom boards */
-@media (min-width: 1600px) and (min-height: 920px) {
-  html {
-    font-size: 18px;
-  }
-}
-
-*, *::before, *::after {
+  *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
