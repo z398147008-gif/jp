@@ -623,23 +623,8 @@ body[data-chapter="action"] .ambient-orb--2 {
 .press-figure-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.18) 48%, rgba(15, 23, 42, 0.04) 100%);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.74) 0%, rgba(15, 23, 42, 0.14) 36%, rgba(15, 23, 42, 0.0) 70%);
   pointer-events: none;
-}
-
-.press-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .press-caption {
@@ -647,119 +632,166 @@ body[data-chapter="action"] .ambient-orb--2 {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 12px 15px;
+  padding: clamp(12px, 1.35vw, 20px) clamp(14px, 1.5vw, 22px);
   color: #ffffff;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-}
-
-.press-caption strong {
-  font-size: clamp(0.8rem, 0.96vw, 0.98rem);
-  font-weight: 700;
-  line-height: 1.35;
 }
 
 .press-caption a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  align-self: flex-start;
-  font-size: clamp(0.68rem, 0.78vw, 0.78rem);
-  color: #cbd5e1;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  display: inline-block;
+  font-size: clamp(0.88rem, 1.08vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.55);
+  transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .press-caption a:hover {
-  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Compact inline editorial photo strip */
+/* Generous editorial strip for S03 & S04 */
 .press-figure--strip {
-  border-radius: var(--radius-md);
-  height: clamp(120px, 16.5vh, 182px);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-lg);
+  height: clamp(185px, 26vh, 275px);
+  box-shadow: var(--shadow-float);
 }
 
-/* Horizontal photo-plus-takeaway strip for 3-column data slides (S05, S10, S11, S12) */
-.grid-photo-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr);
-  gap: clamp(12px, 1.5vw, 22px);
-  align-items: stretch;
-  min-width: 0;
-}
-
-.press-figure--compact {
-  border-radius: var(--radius-md);
-  height: clamp(92px, 13vh, 134px);
-  box-shadow: var(--shadow-card);
-}
-
-.press-figure--compact .press-badge {
-  top: 7px;
-  left: 8px;
-  padding: 2px 8px;
-  font-size: 0.62rem;
-}
-
-.press-figure--compact .press-caption {
-  padding: 7px 11px;
-  gap: 1px;
-}
-
-.press-figure--compact .press-caption strong {
-  font-size: clamp(0.72rem, 0.84vw, 0.86rem);
-  line-height: 1.25;
-}
-
-.press-figure--compact .press-caption a {
-  font-size: clamp(0.62rem, 0.7vw, 0.72rem);
-}
-
-/* Cover card editorial lead photo */
+/* Commanding Cover Hero Photo (S01) */
 .press-figure--cover {
   border-radius: var(--radius-md);
-  height: clamp(134px, 19vh, 206px);
-  box-shadow: var(--shadow-card);
+  height: clamp(220px, 32vh, 340px);
+  box-shadow: var(--shadow-float);
 }
 
-/* Crime Insight panel editorial photo */
+/* Prominent Crime Insight Photo (S06) */
 .press-figure--insight {
   border-radius: var(--radius-md);
-  height: clamp(86px, 12.2vh, 132px);
+  height: clamp(142px, 20vh, 215px);
   box-shadow: var(--shadow-card);
   flex-shrink: 0;
 }
 
-.press-figure--insight .press-badge {
-  top: 7px;
-  left: 8px;
-  padding: 2px 8px;
-  font-size: 0.62rem;
+/* Full-Height Magazine Hero Split (Photo Left or Photo Right — S05, S10, S11, S12) */
+.split-visual-left {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.38fr);
+  gap: clamp(14px, 1.8vw, 26px);
+  align-items: stretch;
+  min-width: 0;
 }
 
-.press-figure--insight .press-caption {
-  padding: 7px 11px;
-  gap: 1px;
+.split-visual-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.84fr);
+  gap: clamp(14px, 1.8vw, 26px);
+  align-items: stretch;
+  min-width: 0;
 }
 
-.press-figure--insight .press-caption strong {
-  font-size: clamp(0.72rem, 0.84vw, 0.86rem);
-  line-height: 1.25;
+/* Stacked editorial rows paired with a full-height hero photo */
+.stack-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.25vh, 15px);
+  justify-content: space-between;
+  min-width: 0;
 }
 
-.press-figure--insight .press-caption a {
-  font-size: clamp(0.62rem, 0.7vw, 0.72rem);
+.wall-row-card {
+  padding: clamp(12px, 1.35vw, 20px) clamp(14px, 1.55vw, 22px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(12px, 1.4vw, 20px);
+  align-items: center;
+}
+
+.wall-row-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wall-row-right {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+/* Action / Reform horizontal row cards paired with hero photo (S11 & S12) */
+.action-row-card {
+  padding: clamp(12px, 1.35vw, 19px) clamp(15px, 1.6vw, 22px);
+  border-top: 1px solid var(--border-hairline);
+  border-left: 5px solid var(--accent-navy);
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(12px, 1.4vw, 20px);
+  align-items: center;
+}
+
+.action-row-card--emerald {
+  border-left-color: var(--accent-emerald);
+}
+
+.action-row-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.action-row-head .action-title {
+  font-size: clamp(0.96rem, 1.2vw, 1.28rem);
+  line-height: 1.3;
+}
+
+.action-row-head .action-foot {
+  margin-top: 4px;
+  padding-top: 6px;
+  font-size: clamp(0.68rem, 0.78vw, 0.8rem);
+}
+
+.action-row-card .action-bullets {
+  gap: 5px;
+}
+
+.action-row-card .action-bullets li {
+  font-size: clamp(0.76rem, 0.9vw, 0.92rem);
+  line-height: 1.42;
+}
+
+/* S10 Mental Health: 2 top cards + 3-col bottom trap strip alongside full-height photo */
+.mental-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.3vh, 16px);
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.trap-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 0.95vw, 12px);
+  min-width: 0;
+}
+
+.trap-grid-3 .trap-item {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  padding: 9px 11px;
 }
 
 /* Slide 07 — 2x2 Econ Cards + Tall Documentary Photo Split */
 .econ-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.56fr) minmax(0, 0.74fr);
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 0.88fr);
   gap: clamp(14px, 1.6vw, 24px);
   align-items: stretch;
   min-width: 0;
@@ -777,10 +809,10 @@ body[data-chapter="action"] .ambient-orb--2 {
   gap: clamp(5px, 0.75vh, 10px);
 }
 
-/* Slide 13 — Closing Manifesto Wide Photo Banner */
+/* Slide 13 — Closing Manifesto Wide Cinema Photo Hero */
 .manifesto-photo {
-  width: min(100%, 760px);
-  height: clamp(114px, 16vh, 176px);
+  width: min(100%, 1020px);
+  height: clamp(185px, 27vh, 290px);
   border-radius: var(--radius-lg);
 }
 
@@ -906,8 +938,8 @@ body[data-chapter="action"] .ambient-orb--2 {
    ========================================================================== */
 .cover-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.72fr);
-  gap: clamp(24px, 3.6vw, 60px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
+  gap: clamp(22px, 3.2vw, 54px);
   align-items: center;
   min-width: 0;
 }
@@ -1742,10 +1774,14 @@ body[data-chapter="action"] .ambient-orb--2 {
   .grid-2-asym,
   .grid-2-photo,
   .econ-layout,
-  .grid-photo-strip {
+  .split-visual-left,
+  .split-visual-right,
+  .wall-row-card,
+  .action-row-card {
     grid-template-columns: minmax(0, 1fr);
   }
-  .converge-box {
+  .converge-box,
+  .trap-grid-3 {
     grid-template-columns: minmax(0, 1fr);
   }
   .converge-op {
