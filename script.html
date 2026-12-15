@@ -31,6 +31,8 @@
       line-height: 2.05;
       overflow-x: hidden;
       padding-bottom: 92px;
+      touch-action: pan-y;
+      user-select: none;
     }
     .toolbar {
       position: sticky;
@@ -71,6 +73,57 @@
     .btn.is-active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
     .btn--chin.is-active { background: var(--chin); border-color: var(--chin); }
     .btn--fan.is-active { background: var(--fan); border-color: var(--fan); }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      color: #0f766e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+    .sync-pill.is-offline {
+      background: #f1f5f9;
+      border-color: rgba(100, 116, 139, 0.25);
+      color: #64748b;
+    }
+    .sync-pill.is-offline .sync-dot {
+      background: #94a3b8;
+      box-shadow: none;
+    }
+    .remote-step-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+    .remote-step-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(27, 59, 111, 0.25);
+      background: #ffffff;
+      color: var(--chin);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .remote-step-btn.is-active {
+      background: var(--chin);
+      color: #ffffff;
+      border-color: var(--chin);
+    }
     .wrap {
       max-width: 920px;
       margin: 0 auto;
@@ -282,6 +335,7 @@
 <body class="single-mode">
   <header class="toolbar">
     <div class="toolbar-group">
+      <span class="sync-pill" id="syncStatus" title="大画面PPTとリアルタイム連動中"><span class="sync-dot"></span>PPT連動</span>
       <button type="button" class="btn is-active" id="modeToggle">1枚ずつ表示</button>
       <button type="button" class="btn is-active" data-filter="all">全員</button>
       <button type="button" class="btn btn--chin" data-filter="chin">チン</button>
@@ -305,7 +359,7 @@
       </div>
       <h1>数字の裏にある、40万人のリアル<br />――馬喰町事件から読み解く、留学生の真実と私たちにできること</h1>
       <div style="font-size:0.86rem;color:var(--muted);">
-        ※ 青枠＝<strong>チン担当</strong> ／ 緑枠＝<strong>ファン担当</strong> ／ 黄枠＝<strong>大画面の操作合図（右側タップで次へ・左側タップで戻る）</strong>。
+        ※ 青枠＝<strong>チン担当</strong> ／ 緑枠＝<strong>ファン担当</strong> ／ 下の「前の頁・次の頁」または左右スワイプで<strong>大画面PPTも連動して切り替わります</strong>（大画面は3連タップで全画面切替）。
       </div>
     </section>
 
@@ -429,7 +483,12 @@
         </div>
         <span class="time-tag">03:20 – 04:20（60秒）</span>
       </div>
-      <div class="cue">▶ 大画面の右側をタップ → Slide 06（最初は STEP 1「表面の比較」）</div>
+      <div class="cue">▶ Slide 06：下のボタンでスマホから大画面の3段階反転を遠隔操作できます</div>
+      <div class="remote-step-bar" aria-label="Slide 06 遠隔ステップ操作">
+        <button type="button" class="remote-step-btn is-active" data-remote-phase="1">STEP 1：表面比較</button>
+        <button type="button" class="remote-step-btn" data-remote-phase="2">STEP 2：同世代逆転</button>
+        <button type="button" class="remote-step-btn" data-remote-phase="3">STEP 3：10年推移</button>
+      </div>
 
       <div class="speech-turn" data-who="fan">
         <div class="who-label">● ファン（03:20 – 04:20）</div>
@@ -609,7 +668,7 @@
         </div>
         <span class="time-tag">09:45 – 10:00（15秒）</span>
       </div>
-      <div class="cue">▶ 大画面の右側をタップ → Slide 14（全22一次資料リンク表示のまま質疑応答へ）</div>
+      <div class="cue">▶ 大画面の右側をタップ → Slide 14（全27一次資料・報道リンク表示のまま質疑応答へ）</div>
 
       <div class="speech-turn" data-who="both">
         <div class="who-label">● チン＆ファン（09:45 – 10:00）</div>
@@ -629,127 +688,284 @@
   </nav>
 
   <script>
-    const blocks = Array.from(document.querySelectorAll(".slide-block"));
-    const prevBtn = document.getElementById("scriptPrevBtn");
-    const nextBtn = document.getElementById("scriptNextBtn");
-    const selectEl = document.getElementById("scriptSelect");
-    const modeBtn = document.getElementById("modeToggle");
-    let current = 0;
+    (() => {
+      "use strict";
 
-    // Populate slide jump selector
-    blocks.forEach((b, i) => {
-      const opt = document.createElement("option");
-      opt.value = String(i);
-      opt.textContent = `${String(i + 1).padStart(2, "0")} / ${blocks.length}`;
-      selectEl.appendChild(opt);
-    });
+      const blocks = Array.from(document.querySelectorAll(".slide-block"));
+      const prevBtn = document.getElementById("scriptPrevBtn");
+      const nextBtn = document.getElementById("scriptNextBtn");
+      const selectEl = document.getElementById("scriptSelect");
+      const modeBtn = document.getElementById("modeToggle");
+      const syncStatus = document.getElementById("syncStatus");
+      const remotePhaseBtns = Array.from(document.querySelectorAll("[data-remote-phase]"));
 
-    function showSlide(idx) {
-      current = Math.max(0, Math.min(blocks.length - 1, idx));
-      blocks.forEach((b, i) => b.classList.toggle("is-current", i === current));
-      selectEl.value = String(current);
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current === blocks.length - 1;
+      let current = 0;
+      let currentPhase = 1;
 
-      if (document.body.classList.contains("single-mode")) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        blocks[current].scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      if (history.replaceState) {
-        history.replaceState(null, "", `#s${current + 1}`);
-      }
-    }
+      /* ----------------------------------------------------------------------
+         Two-Way Real-Time Remote Sync with Big Screen PPT (index.html)
+         ---------------------------------------------------------------------- */
+      const params = new URLSearchParams(window.location.search);
+      const SYNC_ROOM = (params.get("room") || "jp40man-chin-fan-202612").replace(/[^a-zA-Z0-9_-]/g, "");
+      const CLIENT_ID = "script-" + Math.random().toString(36).slice(2, 10);
+      const STORAGE_KEY = "jp40man_sync_" + SYNC_ROOM;
+      let lastAppliedTs = 0;
+      let bc = null;
 
-    prevBtn.addEventListener("click", () => showSlide(current - 1));
-    nextBtn.addEventListener("click", () => showSlide(current + 1));
-    selectEl.addEventListener("change", () => showSlide(Number(selectEl.value)));
+      try {
+        if ("BroadcastChannel" in window) {
+          bc = new BroadcastChannel("jp40man:" + SYNC_ROOM);
+          bc.onmessage = (ev) => applyRemote(ev.data);
+        }
+      } catch (_) {}
 
-    // Single-slide vs All-slides toggle
-    modeBtn.addEventListener("click", () => {
-      const isSingle = document.body.classList.toggle("single-mode");
-      modeBtn.textContent = isSingle ? "1枚ずつ表示" : "全ページ表示";
-      modeBtn.classList.toggle("is-active", isSingle);
-      showSlide(current);
-    });
-
-    // Swipe left/right on phone to switch slides in single-mode
-    let sx = 0, sy = 0;
-    document.getElementById("scriptWrap").addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
-    }, { passive: true });
-    document.getElementById("scriptWrap").addEventListener("touchend", (e) => {
-      if (!document.body.classList.contains("single-mode") || !e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - sx;
-      const dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0) showSlide(current + 1);
-        else showSlide(current - 1);
-      }
-    }, { passive: true });
-
-    // Presenter filter
-    document.querySelectorAll("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        document.body.classList.remove("filter-chin", "filter-fan");
-        if (btn.dataset.filter === "chin") document.body.classList.add("filter-chin");
-        if (btn.dataset.filter === "fan") document.body.classList.add("filter-fan");
+      window.addEventListener("storage", (ev) => {
+        if (ev.key !== STORAGE_KEY || !ev.newValue) return;
+        try { applyRemote(JSON.parse(ev.newValue)); } catch (_) {}
       });
-    });
 
-    // Ruby toggle
-    const rubyBtn = document.getElementById("rubyToggle");
-    rubyBtn.addEventListener("click", () => {
-      const hidden = document.body.classList.toggle("hide-ruby");
-      rubyBtn.textContent = hidden ? "ルビ OFF" : "ルビ ON";
-      rubyBtn.classList.toggle("is-active", !hidden);
-    });
-
-    // Font size
-    let fs = 18;
-    document.getElementById("fsUp").addEventListener("click", () => {
-      fs = Math.min(26, fs + 2);
-      document.documentElement.style.setProperty("--fs", fs + "px");
-    });
-    document.getElementById("fsDown").addEventListener("click", () => {
-      fs = Math.max(14, fs - 2);
-      document.documentElement.style.setProperty("--fs", fs + "px");
-    });
-
-    // Rehearsal stopwatch
-    const tBtn = document.getElementById("timerBtn");
-    let sec = 0, running = false, iv = null;
-    const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-    tBtn.addEventListener("click", () => {
-      running = !running;
-      tBtn.classList.toggle("is-active", running);
-      if (running) {
-        iv = setInterval(() => { sec++; tBtn.textContent = `⏸ ${fmt(sec)}`; }, 1000);
-      } else {
-        clearInterval(iv);
-        tBtn.textContent = `⏱ ${fmt(sec)}`;
+      function setSyncOnline(ok) {
+        if (!syncStatus) return;
+        syncStatus.classList.toggle("is-offline", !ok);
+        syncStatus.innerHTML = ok
+          ? '<span class="sync-dot"></span>PPT連動中'
+          : '<span class="sync-dot"></span>オフライン';
       }
-    });
-    tBtn.addEventListener("dblclick", (e) => {
-      e.preventDefault();
-      running = false;
-      clearInterval(iv);
-      sec = 0;
-      tBtn.classList.remove("is-active");
-      tBtn.textContent = "⏱ 00:00";
-    });
 
-    // Keyboard support
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") showSlide(current + 1);
-      if (e.key === "ArrowLeft") showSlide(current - 1);
-    });
+      function applyRemote(msg) {
+        if (!msg || typeof msg !== "object" || msg.sender === CLIENT_ID) return;
+        const ts = Number(msg.ts || 0);
+        if (ts && ts <= lastAppliedTs) return;
+        if (ts) lastAppliedTs = ts;
+        if (typeof msg.slide === "number" && Number.isFinite(msg.slide)) {
+          const target = Math.max(0, Math.min(blocks.length - 1, Math.round(msg.slide)));
+          const phase = typeof msg.phase === "number" ? msg.phase : 1;
+          currentPhase = phase;
+          updatePhaseButtons();
+          if (target !== current) {
+            showSlide(target, { fromRemote: true, phase });
+          }
+        }
+      }
 
-    // Init from hash
-    const m = window.location.hash.match(/s(\d+)/i);
-    showSlide(m ? Number(m[1]) - 1 : 0);
+      function pushRemote() {
+        const msg = {
+          slide: current,
+          phase: currentPhase,
+          sender: CLIENT_ID,
+          ts: Date.now()
+        };
+        lastAppliedTs = Math.max(lastAppliedTs, msg.ts);
+
+        try { if (bc) bc.postMessage(msg); } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(msg)); } catch (_) {}
+
+        try {
+          fetch(`https://ntfy.sh/${encodeURIComponent(SYNC_ROOM)}`, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(msg),
+            keepalive: true
+          }).then((r) => {
+            if (r && r.ok) setSyncOnline(true);
+          }).catch(() => {});
+        } catch (_) {}
+      }
+
+      function connectSSE() {
+        if (typeof EventSource === "undefined") return;
+        try {
+          const es = new EventSource(`https://ntfy.sh/${encodeURIComponent(SYNC_ROOM)}/sse`);
+          es.onopen = () => setSyncOnline(true);
+          es.onmessage = (ev) => {
+            try {
+              const outer = JSON.parse(ev.data);
+              if (outer && outer.event === "message" && outer.message) {
+                applyRemote(JSON.parse(outer.message));
+              }
+            } catch (_) {}
+          };
+          es.onerror = () => {
+            try { es.close(); } catch (_) {}
+            setTimeout(connectSSE, 4000);
+          };
+        } catch (_) {}
+      }
+
+      function updatePhaseButtons() {
+        remotePhaseBtns.forEach((b) => {
+          b.classList.toggle("is-active", Number(b.dataset.remotePhase) === currentPhase);
+        });
+      }
+
+      remotePhaseBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentPhase = Number(btn.dataset.remotePhase) || 1;
+          updatePhaseButtons();
+          if (current !== 5) {
+            showSlide(5, { phase: currentPhase });
+          } else {
+            pushRemote();
+          }
+        });
+      });
+
+      // Populate slide jump selector
+      blocks.forEach((b, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `${String(i + 1).padStart(2, "0")} / ${blocks.length}`;
+        selectEl.appendChild(opt);
+      });
+
+      function showSlide(idx, opts = {}) {
+        current = Math.max(0, Math.min(blocks.length - 1, idx));
+        currentPhase = typeof opts.phase === "number" ? opts.phase : 1;
+        updatePhaseButtons();
+
+        blocks.forEach((b, i) => b.classList.toggle("is-current", i === current));
+        selectEl.value = String(current);
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === blocks.length - 1;
+
+        try {
+          if (document.body.classList.contains("single-mode")) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (blocks[current]) {
+            blocks[current].scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
+
+        try {
+          if (history.replaceState) {
+            history.replaceState(null, "", `#s${current + 1}`);
+          }
+        } catch (_) {}
+
+        if (!opts.fromRemote && !opts.silent) {
+          pushRemote();
+        }
+      }
+
+      prevBtn.addEventListener("click", () => showSlide(current - 1));
+      nextBtn.addEventListener("click", () => showSlide(current + 1));
+      selectEl.addEventListener("change", () => showSlide(Number(selectEl.value)));
+
+      // Single-slide vs All-slides toggle
+      modeBtn.addEventListener("click", () => {
+        const isSingle = document.body.classList.toggle("single-mode");
+        modeBtn.textContent = isSingle ? "1枚ずつ表示" : "全ページ表示";
+        modeBtn.classList.toggle("is-active", isSingle);
+        showSlide(current, { silent: true });
+      });
+
+      // Swipe Right -> Left = Next Slide | Left -> Right = Prev Slide (Touch + Pointer, anywhere on page)
+      let sx = 0, sy = 0, sActive = false;
+      let px = 0, py = 0, pActive = false;
+
+      function handleSwipe(dx, dy) {
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) showSlide(current + 1);
+          else showSlide(current - 1);
+        }
+      }
+
+      document.addEventListener("dragstart", (e) => e.preventDefault());
+
+      document.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          sActive = true;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchend", (e) => {
+        if (!sActive || !e.changedTouches.length) return;
+        sActive = false;
+        handleSwipe(e.changedTouches[0].clientX - sx, e.changedTouches[0].clientY - sy);
+      }, { passive: true });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        if (e.target.closest("select, input")) return;
+        pActive = true;
+        px = e.clientX;
+        py = e.clientY;
+      });
+
+      document.addEventListener("pointerup", (e) => {
+        if (!pActive || e.pointerType === "touch") return;
+        pActive = false;
+        handleSwipe(e.clientX - px, e.clientY - py);
+      });
+
+      // Presenter filter
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          document.body.classList.remove("filter-chin", "filter-fan");
+          if (btn.dataset.filter === "chin") document.body.classList.add("filter-chin");
+          if (btn.dataset.filter === "fan") document.body.classList.add("filter-fan");
+        });
+      });
+
+      // Ruby toggle
+      const rubyBtn = document.getElementById("rubyToggle");
+      rubyBtn.addEventListener("click", () => {
+        const hidden = document.body.classList.toggle("hide-ruby");
+        rubyBtn.textContent = hidden ? "ルビ OFF" : "ルビ ON";
+        rubyBtn.classList.toggle("is-active", !hidden);
+      });
+
+      // Font size
+      let fs = 18;
+      document.getElementById("fsUp").addEventListener("click", () => {
+        fs = Math.min(26, fs + 2);
+        document.documentElement.style.setProperty("--fs", fs + "px");
+      });
+      document.getElementById("fsDown").addEventListener("click", () => {
+        fs = Math.max(14, fs - 2);
+        document.documentElement.style.setProperty("--fs", fs + "px");
+      });
+
+      // Rehearsal stopwatch
+      const tBtn = document.getElementById("timerBtn");
+      let sec = 0, running = false, iv = null;
+      const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      tBtn.addEventListener("click", () => {
+        running = !running;
+        tBtn.classList.toggle("is-active", running);
+        if (running) {
+          iv = setInterval(() => { sec++; tBtn.textContent = `⏸ ${fmt(sec)}`; }, 1000);
+        } else {
+          clearInterval(iv);
+          tBtn.textContent = `⏱ ${fmt(sec)}`;
+        }
+      });
+      tBtn.addEventListener("dblclick", (e) => {
+        e.preventDefault();
+        running = false;
+        clearInterval(iv);
+        sec = 0;
+        tBtn.classList.remove("is-active");
+        tBtn.textContent = "⏱ 00:00";
+      });
+
+      // Keyboard support
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") showSlide(current + 1);
+        if (e.key === "ArrowLeft") showSlide(current - 1);
+      });
+
+      // Init from hash (silent so opening phone doesn't hijack big screen prematurely)
+      const m = window.location.hash.match(/s(\d+)/i);
+      showSlide(m ? Number(m[1]) - 1 : 0, { silent: true });
+      connectSSE();
+    })();
   </script>
 </body>
 </html>

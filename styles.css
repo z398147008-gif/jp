@@ -609,6 +609,9 @@ body[data-chapter="action"] .ambient-orb--2 {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
   transform: scale(1.06);
   transition: transform 1.2s var(--ease-spring);
 }
@@ -646,6 +649,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   bottom: 0;
   padding: 12px 15px;
   color: #ffffff;
+  text-align: left;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -676,8 +680,135 @@ body[data-chapter="action"] .ambient-orb--2 {
 /* Compact inline editorial photo strip */
 .press-figure--strip {
   border-radius: var(--radius-md);
-  height: clamp(128px, 18vh, 190px);
+  height: clamp(120px, 16.5vh, 182px);
   box-shadow: var(--shadow-card);
+}
+
+/* Horizontal photo-plus-takeaway strip for 3-column data slides (S05, S10, S11, S12) */
+.grid-photo-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr);
+  gap: clamp(12px, 1.5vw, 22px);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.press-figure--compact {
+  border-radius: var(--radius-md);
+  height: clamp(92px, 13vh, 134px);
+  box-shadow: var(--shadow-card);
+}
+
+.press-figure--compact .press-badge {
+  top: 7px;
+  left: 8px;
+  padding: 2px 8px;
+  font-size: 0.62rem;
+}
+
+.press-figure--compact .press-caption {
+  padding: 7px 11px;
+  gap: 1px;
+}
+
+.press-figure--compact .press-caption strong {
+  font-size: clamp(0.72rem, 0.84vw, 0.86rem);
+  line-height: 1.25;
+}
+
+.press-figure--compact .press-caption a {
+  font-size: clamp(0.62rem, 0.7vw, 0.72rem);
+}
+
+/* Cover card editorial lead photo */
+.press-figure--cover {
+  border-radius: var(--radius-md);
+  height: clamp(134px, 19vh, 206px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Crime Insight panel editorial photo */
+.press-figure--insight {
+  border-radius: var(--radius-md);
+  height: clamp(86px, 12.2vh, 132px);
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+
+.press-figure--insight .press-badge {
+  top: 7px;
+  left: 8px;
+  padding: 2px 8px;
+  font-size: 0.62rem;
+}
+
+.press-figure--insight .press-caption {
+  padding: 7px 11px;
+  gap: 1px;
+}
+
+.press-figure--insight .press-caption strong {
+  font-size: clamp(0.72rem, 0.84vw, 0.86rem);
+  line-height: 1.25;
+}
+
+.press-figure--insight .press-caption a {
+  font-size: clamp(0.62rem, 0.7vw, 0.72rem);
+}
+
+/* Slide 07 — 2x2 Econ Cards + Tall Documentary Photo Split */
+.econ-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(0, 0.74fr);
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.econ-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+  min-width: 0;
+}
+
+.econ-grid .card {
+  padding: clamp(12px, 1.35vw, 20px);
+  gap: clamp(5px, 0.75vh, 10px);
+}
+
+/* Slide 13 — Closing Manifesto Wide Photo Banner */
+.manifesto-photo {
+  width: min(100%, 760px);
+  height: clamp(114px, 16vh, 176px);
+  border-radius: var(--radius-lg);
+}
+
+/* Triple-Tap Fullscreen Toast (subtle, non-intrusive) */
+.fullscreen-toast {
+  position: fixed;
+  top: calc(var(--hud-top) + 6px);
+  left: 50%;
+  transform: translate(-50%, -10px);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: clamp(0.76rem, 0.9vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 70;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-spring);
+  white-space: nowrap;
+}
+
+.fullscreen-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* KPI Numbers */
@@ -1197,9 +1328,9 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 .trend-path {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  transition: stroke-dashoffset 1.3s var(--ease-spring);
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  transition: stroke-dashoffset 0.9s var(--ease-spring);
 }
 
 .trend-svg.is-drawn .trend-path {
@@ -1495,7 +1626,7 @@ body[data-chapter="action"] .ambient-orb--2 {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(18px, 2.8vh, 34px);
+  gap: clamp(12px, 1.9vh, 24px);
 }
 
 .duet-quotes {
@@ -1609,7 +1740,9 @@ body[data-chapter="action"] .ambient-orb--2 {
   .cover-layout,
   .crime-stage,
   .grid-2-asym,
-  .grid-2-photo {
+  .grid-2-photo,
+  .econ-layout,
+  .grid-photo-strip {
     grid-template-columns: minmax(0, 1fr);
   }
   .converge-box {
@@ -1631,7 +1764,7 @@ body[data-chapter="action"] .ambient-orb--2 {
 }
 
 @media (max-width: 780px) {
-  .grid-2, .grid-3, .loop-grid, .duet-quotes, .sources-grid {
+  .grid-2, .grid-3, .econ-grid, .loop-grid, .duet-quotes, .sources-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .hud-title-mini, .hud-chapter-pill {
