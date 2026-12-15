@@ -290,14 +290,14 @@
       }
 
       if (crimeStamp) {
-        crimeStamp.textContent = "✓ 10年で検挙人員 ▲28.5%減";
+        crimeStamp.textContent = "✓ 10年で10万人比 ▲56.4% 半減以下";
         crimeStamp.className = "crime-stamp crime-stamp--truth";
       }
       if (crimeInsightCard) crimeInsightCard.className = "card card--tint-navy";
-      if (crimeInsightTitle) crimeInsightTitle.textContent = "留学生は1.7倍増、検挙実数は大幅減少";
+      if (crimeInsightTitle) crimeInsightTitle.textContent = "人口10万人比で見ると、10年で半分以下に低下";
       if (crimeInsightBody) {
         crimeInsightBody.innerHTML =
-          '警察庁統計でも「留学」検挙人員は2016年<strong>1,506人→1,077人（▲28.5%）</strong>へ減少（中国籍も<strong>▲24.2%</strong>）。殺人は46.4万人中<strong>6人（0.0013%）</strong>。ただし窃盗・闇バイト対策は急務。';
+          '実数ではなく同じ<strong>人口10万人比</strong>で追うと、全留学生は<strong>503.7人→219.7人（▲56.4%）</strong>、中国籍も<strong>361.5人→206.0人（▲43.0%）</strong>へ大幅低下。近年も日本20代（265.9人）を下回る低水準を維持しています。';
       }
       if (crimeNextPhaseBtn) crimeNextPhaseBtn.textContent = "次のスライドへ（経済の限界）→";
     }
