@@ -290,14 +290,14 @@
       }
 
       if (crimeStamp) {
-        crimeStamp.textContent = "✓ 10年で10万人比 ▲56.4% 半減以下";
+        crimeStamp.textContent = "✓ 10年で10万人比 -56.4%（半減以下）";
         crimeStamp.className = "crime-stamp crime-stamp--truth";
       }
       if (crimeInsightCard) crimeInsightCard.className = "card card--tint-navy";
       if (crimeInsightTitle) crimeInsightTitle.textContent = "人口10万人比で見ると、10年で半分以下に低下";
       if (crimeInsightBody) {
         crimeInsightBody.innerHTML =
-          '実数ではなく同じ<strong>人口10万人比</strong>で追うと、全留学生は<strong>503.7人→219.7人（▲56.4%）</strong>、中国籍も<strong>361.5人→206.0人（▲43.0%）</strong>へ大幅低下。近年も日本20代（265.9人）を下回る低水準を維持しています。';
+          '実数ではなく同じ<strong>人口10万人比</strong>で追うと、全留学生は<strong>503.7人→219.7人（-56.4%）</strong>、中国籍も<strong>361.5人→206.0人（-43.0%）</strong>へ大幅低下。近年も日本20代（265.9人）を下回る低水準を維持しています。';
       }
       if (crimeNextPhaseBtn) crimeNextPhaseBtn.textContent = "次のスライドへ（経済の限界）→";
     }
